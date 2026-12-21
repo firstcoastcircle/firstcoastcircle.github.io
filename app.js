@@ -26,6 +26,29 @@ function setScene(page){document.body.classList.toggle('fcc-auth-scene',['signup
     'Main Street Bridge over the St. Johns River':mediaRoot+'lance-asper-KtCtTzXwNHg-unsplash.jpeg',
     'Jacksonville Beach and pier':mediaRoot+'lance-asper-Sm1V87fwLro-unsplash.jpeg'
   };
+
+// Golden-hour bridge as the hero; daytime bridge and beach stay as the two small tiles.
+(()=>{
+ const heroPathFCC='https://firstcoastcircle.github.io/firstcoastcircle/lance-asper-KtCtTzXwNHg-unsplash.jpeg';
+ const heroPageFCC='https://unsplash.com/photos/green-metal-bridge-over-river-during-daytime-KtCtTzXwNHg';
+ const heroStyleFCC=document.createElement('style');
+ heroStyleFCC.textContent=`#fcc-downtown{background-image:linear-gradient(135deg,rgba(23,78,166,.18),rgba(221,235,255,.48)),url("${heroPathFCC}")!important;background-size:cover!important;background-position:center!important;opacity:.28!important}.fcc-hero-spotlight{position:relative;width:min(1120px,calc(100% - 32px));height:clamp(220px,34vw,420px);margin:16px auto 20px;border-radius:24px;overflow:hidden;box-shadow:0 18px 42px #153d7150}.fcc-hero-spotlight img{width:100%;height:100%;object-fit:cover;display:block;animation:fcc-hero-drift 24s ease-in-out infinite alternate}.fcc-hero-spotlight figcaption{position:absolute;right:12px;bottom:12px;padding:7px 11px;border-radius:12px;background:#102d55d9;color:#fff;font-size:.82rem}.fcc-hero-spotlight a{color:#fff;text-decoration:none}@keyframes fcc-hero-drift{from{transform:scale(1.02)}to{transform:scale(1.07)}}@media(prefers-reduced-motion:reduce){.fcc-hero-spotlight img{animation:none!important}}@media(max-width:640px){.fcc-hero-spotlight{height:220px;width:calc(100% - 20px)}}`;
+ document.head.appendChild(heroStyleFCC);
+ const attachHeroFCC=()=>{
+  document.querySelectorAll('img[alt="Main Street Bridge over the St. Johns River"]').forEach(img=>{const tile=img.closest('.photo-tile');if(tile)tile.style.display='none';});
+  document.querySelectorAll('.page-head').forEach(head=>{
+   if(head.parentElement&&!head.parentElement.querySelector('#fcc-hero-spotlight')){
+    const figure=document.createElement('figure');figure.id='fcc-hero-spotlight';figure.className='fcc-hero-spotlight';
+    const img=document.createElement('img');img.src=heroPathFCC;img.alt='Main Street Bridge at golden hour over the St. Johns River';img.loading='eager';
+    const caption=document.createElement('figcaption');const link=document.createElement('a');link.href=heroPageFCC;link.target='_blank';link.rel='noreferrer';link.textContent='Photo: Lance Asper / Unsplash';caption.appendChild(link);
+    figure.append(img,caption);head.parentElement.insertBefore(figure,head);
+   }
+  });
+ };
+ new MutationObserver(attachHeroFCC).observe(document.documentElement,{childList:true,subtree:true});
+ attachHeroFCC();
+})();
+
   const style=document.createElement('style');
   style.textContent='html,body{background:#e8f1ff!important;background-image:linear-gradient(135deg,#e8f1ff,#d6e6ff)!important}#fcc-downtown{background-image:linear-gradient(135deg,rgba(23,78,166,.28),rgba(221,235,255,.7)),url("'+mediaRoot+'trevor-neely-vj4XtDTxYc-unsplash.jpeg")!important;background-size:cover!important;background-position:center!important;opacity:.2!important}.photo-tile img{display:block!important;width:100%!important;min-height:160px;object-fit:cover!important}';
   document.head.appendChild(style);
