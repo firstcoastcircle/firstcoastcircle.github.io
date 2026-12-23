@@ -183,3 +183,6 @@ html body .note.unread{border-left:5px solid #d7a22a}
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
 html body .socials a{border:1.5px solid #9cc7cd;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none;color:#006778}
 .social-edit{margin-bottom:8px}.social-edit summary{font-weight:700;margin-bottom:8px;cursor:pointer}
+.song-results{margin:6px 0 8px;font-size:13px}
+html body .song-hit{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:6px;padding:6px 10px;border-radius:12px;border:1.5px solid #9cc7cd;background:#fff;color:#006778;font-weight:700;text-align:left}
+.song-hit img{width:40px;height:40px;border-radius:8px}
