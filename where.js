@@ -83,7 +83,7 @@
     const error = await load();
     const t = eastern(), holiday = (t.month === 12 && t.day >= 20) || (t.month === 1 && t.day <= 2) || (t.month === 7 && t.day >= 3 && t.day <= 5) || (t.month === 11 && t.day >= 22 && t.day <= 28);
     c.app.innerHTML = top + '<p class="w-help">The <b>Busy-o-Meter</b> shows how crowded a place is, based on reports from members there in the last 90 minutes.</p>' + (holiday ? '<p class="w-note">Holiday week: hours can change, so check before you go.</p>' : '') +
-      `<div class="people-search"><label><x-i n=search></x-i><input type="search" id="w-search" placeholder="Search a place or type" aria-label="Search places" autocomplete="off" maxlength="60" value="${c.esc(q)}"></label></div>` +
+      `<div class="people-search"><label><x-i n=search></x-i><input type="search" id="w-search" placeholder="Search name, type or ZIP" aria-label="Search places by name, type, town or ZIP code" autocomplete="off" maxlength="60" value="${c.esc(q)}"></label></div>` +
       (error ? '<section class="card empty">Could not load places. Please try again.</section>' : '<div class="w-list"></div>') + (c.me?.is_admin ? adminForm() : '');
     paint();
     timer = setInterval(async () => {
