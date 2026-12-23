@@ -122,3 +122,7 @@ html body .tabs a>span{display:flex;align-items:center;justify-content:center;wi
 html body .tabs a.active>span{background:#006778;box-shadow:0 0 0 1.5px #d7a22a;animation:tab-pop .35s ease}
 @keyframes tab-pop{50%{transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){html body .tabs a.active>span{animation:none}}
+
+.tabs a{position:relative}.tab-count{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;padding:0 5px;border-radius:99px;background:#d7a22a;color:#101820;font-size:11px;line-height:18px}
+#group-edit label{display:block;font-weight:700;margin:10px 0}#group-edit input,#group-edit textarea,#composer[data-group] textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1.5px solid #9cc7cd;border-radius:10px;font:16px 'DM Sans',sans-serif}
+#composer[data-group] input{display:block;margin:10px 0;max-width:100%}
