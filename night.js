@@ -9,7 +9,7 @@ sky.innerHTML='<b class="moon"></b>'+Array.from({length:110},()=>{const s=rnd(1)
 const dawn=document.createElement('div');dawn.className='morning-sky';dawn.setAttribute('aria-hidden','true');
 dawn.innerHTML='<b class="sun"></b><i></i><i></i><i></i><s>︶︶</s><s>︶︶</s><span></span><span></span>';
 const btn=document.createElement('button');btn.type='button';btn.className='night-toggle';
-const names={night:['🌙','night sky'],morning:['🌅','sunrise']};
-function apply(){const m=mode();root.classList.toggle('night',m==='night'&&!off(m));root.classList.toggle('morning',m==='morning'&&!off(m));btn.hidden=!m;if(m){btn.textContent=`${names[m][0]} ${off(m)?'On':'Off'}`;btn.setAttribute('aria-label',`Turn ${off(m)?'on':'off'} ${names[m][1]}`)}}
+const names={night:['moon','night sky'],morning:['sunrise','sunrise']};
+function apply(){const m=mode();root.classList.toggle('night',m==='night'&&!off(m));root.classList.toggle('morning',m==='morning'&&!off(m));btn.hidden=!m;if(m){btn.innerHTML=`<x-i n=${names[m][0]}></x-i>${off(m)?'On':'Off'}`;btn.setAttribute('aria-label',`Turn ${off(m)?'on':'off'} ${names[m][1]}`)}}
 btn.addEventListener('click',()=>{const m=mode();if(m)save(m,!off(m));apply()});
 document.body.append(sky,dawn,btn);apply();setInterval(apply,60000);document.addEventListener('visibilitychange',apply)})();

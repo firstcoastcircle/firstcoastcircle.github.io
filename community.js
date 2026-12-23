@@ -53,14 +53,14 @@ async function market(kind) {
       ${field('Area (no home addresses)', '<input name="area" maxlength="80" placeholder="Riverside">')}
       ${field('Photo (optional)', '<input name="photo" type="file" accept="image/*">')}
       <button class="primary">Post listing</button><p role="status"></p></form>`) +
-    (list.map(x => `<article class="card"><p><span class="c-tag">${kinds[x.kind]}</span>${x.status === 'closed' ? ' <span class="c-tag">Closed</span>' : ''}</p><h3>${E(x.title)}</h3>${x.price ? `<p><b>${E(x.price)}</b></p>` : ''}${photo(x.photo_url)}<p class="c-text">${c.rich(x.details)}</p><p class="mini">${x.area ? '⌖ ' + E(x.area) + ' · ' : ''}${by(n, x.user_id)} · ${new Date(x.created_at).toLocaleDateString()}</p><div class="c-row">${
+    (list.map(x => `<article class="card"><p><span class="c-tag">${kinds[x.kind]}</span>${x.status === 'closed' ? ' <span class="c-tag">Closed</span>' : ''}</p><h3>${E(x.title)}</h3>${x.price ? `<p><b>${E(x.price)}</b></p>` : ''}${photo(x.photo_url)}<p class="c-text">${c.rich(x.details)}</p><p class="mini">${x.area ? '<x-i n=pin></x-i>' + E(x.area) + ' · ' : ''}${by(n, x.user_id)} · ${new Date(x.created_at).toLocaleDateString()}</p><div class="c-row">${
       x.user_id === c.user.id
         ? `<button type="button" class="smallbtn" data-cstatus="${x.status === 'open' ? 'closed' : 'open'}" data-id="${x.id}">${x.status === 'open' ? 'Mark sold / found' : 'Reopen'}</button>`
-        : `<button type="button" class="smallbtn" data-message="${x.user_id}">💬 Message</button><button type="button" class="smallbtn" data-report="profile" data-id="${x.user_id}">⚑ Report</button>`
+        : `<button type="button" class="smallbtn" data-message="${x.user_id}"><x-i n=chat></x-i>Message</button><button type="button" class="smallbtn" data-report="profile" data-id="${x.user_id}"><x-i n=flag></x-i>Report</button>`
     }${x.user_id === c.user.id || isAdmin() ? del('listings', x.id) : ''}</div></article>`).join('') || empty(q.error ? 'Could not load listings.' : 'Nothing here yet.'));
 }
 
-const bizCard = (x, n, review) => `<article class="card">${photo(x.photo_url)}<h3>${E(x.name)}</h3>${x.category ? `<p><span class="c-tag">${E(x.category)}</span></p>` : ''}<p class="c-text">${c.rich(x.description)}</p>${x.address ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.address + ' Jacksonville FL')}" target="_blank" rel="noopener">⌖ ${E(x.address)}</a></p>` : ''}${link(x.website) ? `<p><a href="${E(x.website)}" target="_blank" rel="noopener nofollow">Website ↗</a></p>` : ''}<p class="mini">Added by ${by(n, x.owner_id)}${x.status === 'pending' ? ' · Waiting for approval' : ''}</p><div class="c-row">${review ? approve('businesses', x.id) : ''}${x.owner_id === c.user.id || isAdmin() ? del('businesses', x.id, review ? 'Decline' : 'Delete') : ''}</div></article>`;
+const bizCard = (x, n, review) => `<article class="card">${photo(x.photo_url)}<h3>${E(x.name)}</h3>${x.category ? `<p><span class="c-tag">${E(x.category)}</span></p>` : ''}<p class="c-text">${c.rich(x.description)}</p>${x.address ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.address + ' Jacksonville FL')}" target="_blank" rel="noopener"><x-i n=pin></x-i>${E(x.address)}</a></p>` : ''}${link(x.website) ? `<p><a href="${E(x.website)}" target="_blank" rel="noopener nofollow">Website ↗</a></p>` : ''}<p class="mini">Added by ${by(n, x.owner_id)}${x.status === 'pending' ? ' · Waiting for approval' : ''}</p><div class="c-row">${review ? approve('businesses', x.id) : ''}${x.owner_id === c.user.id || isAdmin() ? del('businesses', x.id, review ? 'Decline' : 'Delete') : ''}</div></article>`;
 
 async function businesses() {
   if (need('Local business spotlight', 'see local businesses')) return;
@@ -130,7 +130,7 @@ const signedUrls = async paths => paths.length ? ((await c.db.storage.from('fcc-
 const myDating = async () => (await c.db.from('dating_profiles').select('*').eq('user_id', c.user.id).maybeSingle()).data;
 const here = () => location.hash;
 const gallery = urls => urls.length ? `<div class="c-shots">${urls.map(u => `<img src="${E(u)}" alt="Dating photo">`).join('')}</div>` : '<div class="c-nophoto">No photo yet</div>';
-const safety = id => `<div class="safety"><button type="button" data-block="${id}">🚫 Block</button><button type="button" data-report="profile" data-id="${id}">⚑ Report</button></div>`;
+const safety = id => `<div class="safety"><button type="button" data-block="${id}"><x-i n=ban></x-i>Block</button><button type="button" data-report="profile" data-id="${id}"><x-i n=flag></x-i>Report</button></div>`;
 
 async function dating(sub) {
   if (need('Dating', 'use Dating')) return;
@@ -165,7 +165,7 @@ async function datingBrowse(top, at) {
   const urls = p ? await signedUrls(p.photo_urls || []) : [];
   if (here() !== at) return;
   c.app.innerHTML = top + (p ? `<article class="card c-date">${gallery(urls)}<h3><a href="#profile/${p.user_id}">@${E(p.username)}</a>, ${E(p.age)}</h3><p><span class="c-tag">${E(p.gender)}</span></p><p class="c-text">${E(p.bio)}</p>
-    <div class="c-choose"><button type="button" data-dpass="${p.user_id}">✕ Pass</button><button type="button" class="yes" data-dlike="${p.user_id}">♥ Like</button></div>${safety(p.user_id)}</article>`
+    <div class="c-choose"><button type="button" data-dpass="${p.user_id}">Pass</button><button type="button" class="yes" data-dlike="${p.user_id}"><x-i n=heartf></x-i>Like</button></div>${safety(p.user_id)}</article>`
     : empty(q.error ? 'Could not load profiles.' : 'No one new right now. Check back soon.'));
 }
 
@@ -173,10 +173,10 @@ async function datingMatches(top, at) {
   const q = await c.db.rpc('dating_matches_for_me'), list = q.data || [], n = await names(list.map(x => x.user_id));
   const faces = await Promise.all(list.map(x => signedUrls((x.photo_urls || []).slice(0, 1))));
   if (here() !== at) return;
-  c.app.innerHTML = top + (list.map((x, i) => `<a class="card c-match" href="#dating/chat/${x.user_id}">${faces[i][0] ? `<img src="${E(faces[i][0])}" alt="">` : '<span class="c-face">♥</span>'}<span><b>@${E(n[x.user_id] || 'member')}</b>, ${E(x.age)}<br><small>Tap to chat</small></span></a>`).join('') || empty('No matches yet. When you both like each other, they show up here.'));
+  c.app.innerHTML = top + (list.map((x, i) => `<a class="card c-match" href="#dating/chat/${x.user_id}">${faces[i][0] ? `<img src="${E(faces[i][0])}" alt="">` : '<span class="c-face"><x-i n=heartf></x-i></span>'}<span><b>@${E(n[x.user_id] || 'member')}</b>, ${E(x.age)}<br><small>Tap to chat</small></span></a>`).join('') || empty('No matches yet. When you both like each other, they show up here.'));
 }
 
-const bubbles = list => list.map(m => `<div class="bubble${m.sender_id === c.user.id ? ' mine' : ''}"><span>${c.rich(m.body)}</span></div>`).join('') || '<p class="mini">Say hello 👋</p>';
+const bubbles = list => list.map(m => `<div class="bubble${m.sender_id === c.user.id ? ' mine' : ''}"><span>${c.rich(m.body)}</span></div>`).join('') || '<p class="mini">Say hello</p>';
 
 async function datingChat(other, top, at) {
   const [lo, hi] = [c.user.id, other].sort();
@@ -216,7 +216,7 @@ document.addEventListener('click', async ev => {
     r = await c.db.rpc('leave_dating');
   }
   if (r.error) { t.disabled = false; alert('That didn’t work. Please try again.'); return; }
-  if (d.dlike && r.data === true) alert('It’s a match! 💛 Find them under Matches.');
+  if (d.dlike && r.data === true) alert('It’s a match! Find them under Matches.');
   if (d.cunmatch) { location.hash = '#dating/matches'; return; }
   await c.render();
 });
@@ -257,12 +257,12 @@ async function after(ctx) {
   if (at === 'feed' && !document.getElementById('c-hub')) {
     const poll = await pollCard();
     if ((location.hash.slice(1) || 'feed') !== 'feed' || document.getElementById('c-hub')) return;
-    c.app.insertAdjacentHTML('afterbegin', `<div id="c-hub"><nav class="c-chips" aria-label="Community"><a href="#market">🛍️ Market</a><a href="#businesses">⭐ Businesses</a><a href="#invite">📨 Invite</a><a href="#rules">📜 Rules</a></nav>${poll}</div>`);
+    c.app.insertAdjacentHTML('afterbegin', `<div id="c-hub"><nav class="c-chips" aria-label="Community"><a href="#market"><x-i n=bag></x-i>Market</a><a href="#businesses"><x-i n=star></x-i>Businesses</a><a href="#invite"><x-i n=send></x-i>Invite</a><a href="#rules"><x-i n=doc></x-i>Rules</a></nav>${poll}</div>`);
   }
   if (at === 'admin' && !sub && isAdmin()) {
     const [b, e] = await Promise.all(['businesses', 'event_submissions'].map(t => c.db.from(t).select('id').eq('status', 'pending')));
     const waiting = (b.data?.length || 0) + (e.data?.length || 0);
-    c.app.insertAdjacentHTML('afterbegin', `<a class="card note" href="#approvals"><strong>✅ Approvals and polls${waiting ? ' · ' + waiting + ' waiting' : ''}</strong><span class="mini">Events, businesses and the question of the day</span></a>`);
+    c.app.insertAdjacentHTML('afterbegin', `<a class="card note" href="#approvals"><strong><x-i n=check></x-i>Approvals and polls${waiting ? ' · ' + waiting + ' waiting' : ''}</strong><span class="mini">Events, businesses and the question of the day</span></a>`);
   }
 }
 
