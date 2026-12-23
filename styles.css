@@ -526,3 +526,19 @@ html body .w-report button:disabled{background:#006778;color:#fff}
 .w-meter .w-ends{display:flex;justify-content:space-between;margin:0 0 3px;font-size:10px;font-weight:700;color:#61766b}
 .w-help{font-size:13px;color:#61766b;margin:0 0 12px}
 .w-time em{display:block;font-size:12px;font-style:normal;font-weight:700;color:#c9661a}
+.w-spin summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;list-style:none;color:#006778}
+.w-spin summary x-i{grid-row:span 2;font-size:28px}.w-spin summary small{color:#6b7b80}
+.w-picks{display:flex;gap:8px;margin:12px 0}.w-picks>*{flex:1;min-width:0;margin:0}
+.w-wheelbox{text-align:center}
+.w-wheel{position:relative;max-width:300px;margin:0 auto 12px}.w-wheel svg{width:100%;display:block}
+.w-wheel text{fill:#fff;font:700 8px 'DM Sans',sans-serif}
+.w-wheel i{position:absolute;left:50%;top:-4px;margin-left:-11px;border:11px solid transparent;border-top:20px solid #e2555f;border-bottom:0;z-index:1;filter:drop-shadow(0 1px 2px #0006)}
+.w-passcard header{display:flex;justify-content:space-between;align-items:center}.w-passcard h3{margin:0;color:#006778}.w-passcard header b{font-size:26px;color:#9a6b12}
+.w-dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.w-dots i{width:20px;height:20px;border-radius:50%;border:2px dashed #9cc7cd}.w-dots i.on{border:2px solid #9a6b12;background:#d7a22a}
+.w-tip{display:flex;gap:6px;align-items:center;font-size:13px;margin:4px 0}.w-tip span{flex:1;overflow-wrap:anywhere}.w-tip small{color:#6b7b80;white-space:nowrap}
+html body .w-tip button{border:0;background:none;color:inherit;padding:2px 4px}
+.w-tipbox{display:flex;gap:8px;margin-bottom:8px}.w-tipbox input{flex:1;min-width:0;margin:0}
+html body .w-tipbox button{border:0;border-radius:99px;background:#006778;color:#fff;padding:0 14px;font:700 13px 'DM Sans',sans-serif}
+.w-say:empty{display:none}
+html body .w-stamp{width:100%;margin-bottom:10px;border:1.5px dashed #9a6b12;background:transparent;color:#9a6b12;border-radius:99px;padding:9px;font:700 13px 'DM Sans',sans-serif}
+html body .w-stamp.got{border-style:solid;background:#d7a22a;color:#2a1d00}

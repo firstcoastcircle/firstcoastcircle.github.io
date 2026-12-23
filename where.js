@@ -1,6 +1,9 @@
 /* Where To Next? Opening hours, a live closing countdown and a member-reported crowd meter */
 (() => {
-  let c, venues = [], busy = {}, q = '', timer, ticks = 0;
+  let c, venues = [], busy = {}, q = '', timer, ticks = 0, tips = [], stamps = new Set();
+  const drafts = {}, pick = { type: '', zip: '' };
+  const SPIN = ['#006778', '#d7a22a', '#2bb3a3', '#9a6b12', '#10324a', '#c9661a', '#2f7d5b', '#8a2f5c'];
+  const RANKS = [[1, 'First Stop'], [5, 'Explorer'], [10, 'Regular'], [20, 'Local Legend']];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const LEVELS = ['Quiet', 'Steady', 'Packed'];
   const zone = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
@@ -46,11 +49,50 @@
     const week = DAYS.map((d, i) => `<li><span>${d}</span><span>${v.hours[i] ? `${clock(mins(v.hours[i][0]))} – ${clock(mins(v.hours[i][1]))}` : 'Closed'}</span></li>`).join('');
     return `<article class="card w-card" id="w-${v.id}"><header><div><h3>${esc(v.name)}</h3><p class="mini">${esc(v.category)}${v.address ? ' · ' + esc(v.address) : ''}</p></div><span class="w-pill ${s.open ? s.soon ? 'soon' : 'open' : 'shut'}">${s.open ? s.soon ? 'Closing soon' : 'Open' : 'Closed'}</span></header>
       <div class="w-row"><div class="w-time"><b>${s.main}</b><span>${s.sub}</span>${s.holiday ? '<em>Holiday hours today</em>' : ''}</div>${meter(v, s.open)}</div>
+      ${tips.filter(t => t.venue_id === v.id).slice(0, 3).map(t => `<p class="w-tip"><x-i n=chat></x-i><span>${esc(t.tip)}</span><small>${Math.max(0, Math.round((Date.now() - new Date(t.created_at)) / 60000))}m ago</small>${t.reporter ? `<button type="button" data-wtipdel="${v.id}" data-who="${t.reporter}" aria-label="Remove tip">✕</button>` : ''}</p>`).join('')}
       ${s.open ? `<p class="w-ask">There now? How busy is it?</p><div class="w-report">${LEVELS.map((l, i) => `<button type="button" data-wlevel="${i + 1}" data-id="${v.id}">${l}</button>`).join('')}</div>` : ''}
+      ${s.open ? `<div class="w-tipbox"><input data-wdraft="${v.id}" maxlength="80" placeholder="Add a tip: “parking’s full”" aria-label="Quick tip about ${esc(v.name)}" value="${esc(drafts[v.id] || '')}"><button type="button" data-wtip="${v.id}">Share</button></div><p class="mini w-say" role="status"></p>` : ''}
+      <button type="button" class="w-stamp ${stamps.has('v-' + v.id) ? 'got' : ''}" data-wstamp="${v.id}" aria-pressed="${stamps.has('v-' + v.id)}"><x-i n=${stamps.has('v-' + v.id) ? 'check' : 'pin'}></x-i>${stamps.has('v-' + v.id) ? 'Stamped' : 'I’m here · stamp my card'}</button>
       <details><summary>Weekly hours</summary><ul>${week}</ul><p class="mini">Hours checked ${new Date(v.checked_on + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${v.source_url ? ` · <a href="${esc(v.source_url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</p>
       <a class="smallbtn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.address)}"><x-i n=pin></x-i>Directions</a>
       ${c.me?.is_admin ? `<button type="button" class="smallbtn" data-wedit="${v.id}">Edit</button> <button type="button" class="smallbtn" data-wdel="${v.id}">Remove</button>` : ''}</details></article>`;
   }
+
+  function stampCard() {
+    const mine = venues.filter(v => stamps.has('v-' + v.id)), n = mine.length, next = RANKS.find(r => r[0] > n), rank = [...RANKS].reverse().find(r => n >= r[0]);
+    const op = mine.filter(v => /orange park/i.test(v.address || '')).length;
+    return `<header><h3>Your Jax stamp card</h3><b>${n}</b></header><div class="w-dots">${Array.from({ length: next ? Math.max(5, next[0]) : n }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
+      <p class="mini">${rank ? `Rank: <b>${rank[1]}</b>. ` : ''}${next ? `${next[0] - n} more to reach ${next[1]}.` : 'Top rank reached.'}${op >= 3 ? ' Badge: <b>Orange Park Regular</b>.' : ''}</p><p class="mini">Honor system. Only you can see your stamps. <a href="#passport">Jax Passport</a></p>`;
+  }
+  const paintCard = () => { const el = document.querySelector('.w-passcard'); if (el) el.innerHTML = stampCard(); };
+
+  // spin where to next: up to 8 matching places, open ones when there are any
+  function pool() {
+    const all = venues.filter(v => (!pick.type || v.category === pick.type) && (!pick.zip || (v.address || '').includes(pick.zip)));
+    const open = all.filter(v => status(v).open);
+    return { list: [...(open.length ? open : all)].sort(() => Math.random() - .5).slice(0, 8), open: open.length > 0 };
+  }
+  let spun = [];
+  function drawWheel() {
+    const box = document.querySelector('.w-wheelbox'); if (!box) return;
+    const p = pool(); spun = p.list;
+    const n = spun.length, pt = (a, r) => [100 + r * Math.sin(a * Math.PI / 180), 100 - r * Math.cos(a * Math.PI / 180)].map(x => x.toFixed(2)).join(' ');
+    const slices = spun.map((v, i) => { const a = i * 360 / n, b = (i + 1) * 360 / n; return (n === 1 ? `<circle cx="100" cy="100" r="96" fill="${SPIN[0]}"/>` : `<path d="M100 100L${pt(a, 96)}A96 96 0 ${b - a > 180 ? 1 : 0} 1 ${pt(b, 96)}Z" fill="${SPIN[i % 8]}"/>`) + `<text transform="rotate(${(a + b) / 2 - 90} 100 100)" x="190" y="103" text-anchor="end">${c.esc(v.name.length > 17 ? v.name.slice(0, 16) + '…' : v.name)}</text>`; }).join('');
+    box.innerHTML = n ? `<div class="w-wheel"><i></i><svg viewBox="0 0 200 200" aria-hidden="true">${slices}<circle cx="100" cy="100" r="13" fill="#fff"/></svg></div>${p.open ? '' : '<p class="mini">Nothing matching is open right now, so these are ideas for later.</p>'}<button type="button" class="primary" data-wspin>Spin</button><div class="w-result" role="status"></div>` : '<p class="mini">No places match that. Try another type or ZIP.</p>';
+  }
+  function spin(btn) {
+    const svg = document.querySelector('.w-wheel svg'), out = document.querySelector('.w-result'); if (!svg || !spun.length) return;
+    const n = spun.length, i = Math.floor(Math.random() * n), base = Number(svg.dataset.turn || 0);
+    const turn = Math.ceil(base / 360) * 360 + 1440 + 360 - (i + .5) * 360 / n;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    btn.disabled = true; out.innerHTML = '';
+    svg.dataset.turn = turn; svg.style.transition = calm ? 'none' : 'transform 3.2s cubic-bezier(.15,.75,.15,1)'; svg.style.transform = `rotate(${turn}deg)`;
+    setTimeout(() => {
+      const v = spun[i], s = status(v); btn.disabled = false; btn.textContent = 'Spin again';
+      out.innerHTML = `<p class="c-tag">Your next stop</p><h3>${c.esc(v.name)}</h3><p class="mini">${s.main}${s.sub ? ' · ' + s.sub : ''}</p><a class="smallbtn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.address)}">Directions</a> <button type="button" class="smallbtn" data-wshow="${v.id}">See crowd and tips</button>`;
+    }, calm ? 0 : 3300);
+  }
+  const spinner = () => `<details class="card w-spin"><summary><x-i n=wheel></x-i><b>Spin Where To Next</b><small>Can’t decide? Let the wheel pick.</small></summary><div class="w-picks"><select id="w-type" aria-label="Type of place"><option value="">Any type</option>${[...new Set(venues.map(v => v.category))].sort().map(x => `<option ${x === pick.type ? 'selected' : ''}>${c.esc(x)}</option>`).join('')}</select><input id="w-zip" inputmode="numeric" maxlength="5" placeholder="ZIP (optional)" aria-label="ZIP code" value="${c.esc(pick.zip)}"></div><div class="w-wheelbox"></div></details>`;
 
   const matches = () => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -64,7 +106,8 @@
     open.forEach(id => document.getElementById(id)?.querySelector('details')?.setAttribute('open', ''));
   }
   async function load() {
-    const [v, b] = await Promise.all([c.db.from('venues').select('*').order('name'), c.db.rpc('venue_busy')]);
+    const [v, b, t, st] = await Promise.all([c.db.from('venues').select('*').order('name'), c.db.rpc('venue_busy'), c.db.rpc('venue_tips'), c.db.from('passport_stamps').select('spot').eq('user_id', c.user.id)]);
+    tips = t.data || []; stamps = new Set((st.data || []).map(x => x.spot));
     if (!v.error) venues = v.data || [];
     busy = Object.fromEntries((b.data || []).map(x => [x.venue_id, x]));
     return v.error;
@@ -82,22 +125,51 @@
     if (!c.user) { c.app.innerHTML = top + c.gate('see where to go'); return; }
     const error = await load();
     const t = eastern(), holiday = (t.month === 12 && t.day >= 20) || (t.month === 1 && t.day <= 2) || (t.month === 7 && t.day >= 3 && t.day <= 5) || (t.month === 11 && t.day >= 22 && t.day <= 28);
-    c.app.innerHTML = top + '<p class="w-help">The <b>Busy-o-Meter</b> shows how crowded a place is, based on reports from members there in the last 90 minutes.</p>' + (holiday ? '<p class="w-note">Holiday week: hours can change, so check before you go.</p>' : '') +
+    c.app.innerHTML = top + '<p class="w-help">The <b>Busy-o-Meter</b> shows how crowded a place is, based on reports from members there in the last 90 minutes.</p>' + (holiday ? '<p class="w-note">Holiday week: hours can change, so check before you go.</p>' : '') + (error ? '' : spinner() + '<section class="card w-passcard"></section>') +
       `<div class="people-search"><label><x-i n=search></x-i><input type="search" id="w-search" placeholder="Search name, type or ZIP" aria-label="Search places by name, type, town or ZIP code" autocomplete="off" maxlength="60" value="${c.esc(q)}"></label></div>` +
       (error ? '<section class="card empty">Could not load places. Please try again.</section>' : '<div class="w-list"></div>') + (c.me?.is_admin ? adminForm() : '');
-    paint();
+    paint(); paintCard();
+    document.querySelector('.w-spin')?.addEventListener('toggle', e => { if (e.target.open) drawWheel(); });
     timer = setInterval(async () => {
       if (!location.hash.startsWith('#where')) return clearInterval(timer);
       if (++ticks % 4 === 0) await load();
-      paint();
+      if (!document.activeElement?.matches('[data-wdraft]')) paint();
     }, 15000);
   };
 
-  document.addEventListener('input', e => { if (e.target.id === 'w-search') { q = e.target.value; paint(); } });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'w-search') { q = t.value; paint(); }
+    if (t.dataset?.wdraft) drafts[t.dataset.wdraft] = t.value;
+    if (t.id === 'w-type') { pick.type = t.value; drawWheel(); }
+    if (t.id === 'w-zip' && (t.value.length === 5 || !t.value)) { pick.zip = t.value; drawWheel(); }
+  });
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-wlevel],[data-wedit],[data-wdel]'); if (!t || !c?.user) return;
+    const t = e.target.closest('[data-wlevel],[data-wedit],[data-wdel],[data-wspin],[data-wshow],[data-wstamp],[data-wtip],[data-wtipdel]'); if (!t || !c?.user) return;
     const d = t.dataset;
-    if (d.wlevel) {
+    const fail = () => { t.disabled = false; alert('Could not save that. Please try again.'); };
+    if ('wspin' in d) return spin(t);
+    if (d.wshow) { q = ''; const f = document.getElementById('w-search'); if (f) f.value = ''; paint(); return document.getElementById('w-' + d.wshow)?.scrollIntoView({ behavior: 'smooth' }); }
+    if (d.wstamp) {
+      const spot = 'v-' + d.wstamp, had = stamps.has(spot);
+      if (had && !confirm('Remove this stamp?')) return;
+      t.disabled = true;
+      const r = had ? await c.db.from('passport_stamps').delete().eq('user_id', c.user.id).eq('spot', spot) : await c.db.from('passport_stamps').insert({ user_id: c.user.id, spot });
+      if (r.error) return fail();
+      had ? stamps.delete(spot) : stamps.add(spot); paint(); paintCard();
+    } else if (d.wtip) {
+      const words = (drafts[d.wtip] || '').trim(), say = t.closest('.w-card').querySelector('.w-say');
+      if (!words) { say.textContent = 'Type a short tip first.'; return; }
+      t.disabled = true;
+      const r = await c.db.rpc('share_tip', { venue: d.wtip, words });
+      if (r.error) { t.disabled = false; say.textContent = /busy/i.test(r.error.message) ? 'Tap Quiet, Steady or Packed first, then share your tip.' : 'Could not share that. Please try again.'; return; }
+      delete drafts[d.wtip]; await load(); paint();
+    } else if (d.wtipdel) {
+      if (!confirm('Remove this tip?')) return;
+      const r = await c.db.rpc('remove_tip', { venue: d.wtipdel, reporter: d.who });
+      if (r.error) return fail();
+      await load(); paint();
+    } else if (d.wlevel) {
       t.disabled = true;
       const r = await c.db.rpc('report_busy', { venue: d.id, level: Number(d.wlevel) });
       if (r.error) { t.disabled = false; return alert('Could not save that. Please try again.'); }
