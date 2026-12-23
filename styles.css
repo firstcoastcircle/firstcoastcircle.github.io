@@ -111,3 +111,4 @@ html body .smallbtn{border-radius:999px;border:1.5px solid #9cc7cd;padding:7px 1
 .guide-tag{display:inline-block;padding:2px 8px;border-radius:99px;background:#fff3d1;border:1px solid #d7a22a;color:#5c4305;font-size:10px;font-weight:700;vertical-align:middle}
 .guide-chat form{display:flex;gap:8px}.guide-chat input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1.5px solid #9cc7cd;font-size:16px}
 .guide-msg{width:fit-content;max-width:85%;padding:9px 12px;border-radius:14px;background:#e2eff1}.guide-msg.me{margin-left:auto;background:#006778;color:#fff}
+.admin-tag{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:99px;background:#101820;border:1px solid #d7a22a;color:#f2c14e;font:700 10px 'DM Sans',sans-serif;vertical-align:middle;letter-spacing:.04em}
