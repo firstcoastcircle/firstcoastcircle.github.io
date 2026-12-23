@@ -1,11 +1,11 @@
-/* Game Room: word search, mini crossword, mancala, Coast Cards, mandala coloring, challenges and leaderboard */
+/* Game Room: word search, mini crossword, mancala, Coast Cards, challenges and leaderboard */
 (() => {
 let c, timer, clock, turnKey = '';
 const E = s => c.esc(s);
 const icon = n => `<x-i n=${n}></x-i>`;
 const app = () => c.app;
 const face = p => `<span class="dm-face avi">${p?.avatar_url ? `<img src="${E(p.avatar_url)}" alt="">` : E((p?.username || '?')[0].toUpperCase())}</span>`;
-const NAMES = { words: 'Word search', cross: 'Mini crossword', mancala: 'Mancala', cards: 'Coast Cards', mandala: 'Mandala coloring' };
+const NAMES = { words: 'Word search', cross: 'Mini crossword', mancala: 'Mancala', cards: 'Coast Cards', checkers: 'Checkers', four: 'Four in a row', ttt: 'Tic-tac-toe', dots: 'Dots and boxes', pool: '8-ball pool', pong: 'Cup pong' };
 const back = '<p><a href="#games">← Game Room</a></p>';
 const secsText = s => s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
 const stop = () => { clearInterval(timer); clearInterval(clock); timer = clock = null; };
@@ -18,7 +18,7 @@ const fail = e => alert(e?.message || 'Something went wrong. Please try again.')
 const rpc = async (fn, args) => { const r = await c.db.rpc(fn, args); if (r.error) throw r.error; return r.data; };
 
 /* ---------- lobby ---------- */
-const TILES = [['words', 'search', 'Find the Jax words'], ['cross', 'edit', 'A new one every week'], ['mancala', 'grid', 'Capture the most stones'], ['cards', 'heartf', 'Match colors and numbers'], ['mandala', 'sunrise', 'Relax and color']];
+const TILES = [['pool', 'target', 'Battle a friend'], ['pong', 'target', 'Battle a friend'], ['checkers', 'grid', '2 players or computer'], ['four', 'target', '2 players or computer'], ['ttt', 'x', '2 players or computer'], ['dots', 'grid', '2 players or computer'], ['words', 'search', 'Solo or race a friend'], ['cross', 'edit', 'Solo, new every week'], ['mancala', 'grid', '2 players or computer'], ['cards', 'heartf', '2 players or computer']];
 function gameLine(g) {
   const me = c.user.id, vs = `<a class="who-link" href="#profile/${g.other_id}">${face({ username: g.other_name, avatar_url: g.other_avatar })}<span>@${E(g.other_name)}</span></a>`;
   let note, act = `<a class="g-btn" href="#games/m-${g.id}">Open</a>`;
@@ -35,7 +35,7 @@ async function lobby() {
   const board = (title, rows, show) => `<h3>${title}</h3>${rows?.length ? `<ol class="h-board">${rows.map((r, i) => `<li><b>${i + 1}</b><a class="who-link" href="#profile/${r.user_id}">${face(r)}<span>@${E(r.username)}</span></a><em>${show(r)}</em></li>`).join('')}</ol>` : '<p class="mini">No one on the board yet. Be first.</p>'}`;
   app().innerHTML = `${c.head('Fun', 'Game Room', 'Play solo or challenge a neighbor.')}
   <div class="g-tiles">${TILES.map(([k, i, d]) => `<a class="card" href="#games/${k}">${icon(i)}<strong>${NAMES[k]}</strong><span class="mini">${d}</span></a>`).join('')}</div>
-  <div class="card"><h3>Challenge someone</h3><form id="g-find" class="g-find"><select name="game" aria-label="Game"><option value="mancala">Mancala</option><option value="cards">Coast Cards</option><option value="words">Word search race</option></select><input name="who" placeholder="Their username" maxlength="30" autocomplete="off" autocapitalize="off" required><button class="primary">Send challenge</button></form><p class="mini" role="status"></p></div>
+  <div class="card"><h3>Challenge someone</h3><form id="g-find" class="g-find"><select name="game" aria-label="Game"><option value="pool">8-ball pool</option><option value="pong">Cup pong</option><option value="checkers">Checkers</option><option value="four">Four in a row</option><option value="ttt">Tic-tac-toe</option><option value="dots">Dots and boxes</option><option value="mancala">Mancala</option><option value="cards">Coast Cards</option><option value="words">Word search race</option></select><input name="who" placeholder="Their username" maxlength="30" autocomplete="off" autocapitalize="off" required><button class="primary">Send challenge</button></form><p class="mini" role="status"></p></div>
   <div class="card"><h3>Your matches</h3>${mine === null ? '<p class="mini">Could not load your matches.</p>' : mine.length ? `<ul class="g-list">${mine.map(gameLine).join('')}</ul>` : '<p class="mini">No matches yet.</p>'}</div>
   <div class="card"><p class="mini">This week, Monday to Sunday</p>${board('Most wins', top?.wins, r => `${r.n} ${r.n === 1 ? 'win' : 'wins'}`)}${board('Fastest word search', top?.words, r => secsText(r.secs))}${board('Fastest crossword', top?.cross, r => secsText(r.secs))}</div>`;
   turnKey = JSON.stringify((mine || []).map(g => [g.id, g.status, g.turn]));
@@ -160,6 +160,12 @@ function crossBoard(box, done) {
 }
 const cross = () => solo('cross', crossBoard);
 
+/* ---------- battle games against the computer ---------- */
+function arcade(game) {
+  app().innerHTML = `${back}${c.head('Game Room', NAMES[game], 'Practice against the computer, or go back and challenge someone.')}<div class="card"><p class="g-turn"></p><div data-board></div></div>`;
+  window.fccArcade.practice(game, app().querySelector('[data-board]'), app().querySelector('.g-turn'), () => arcade(game));
+}
+
 /* ---------- mancala ---------- */
 function sow(pits, side, pit) {
   const p = pits.slice(), base = side ? 7 : 0, store = base + 6, skip = side ? 6 : 13;
@@ -172,29 +178,23 @@ function sow(pits, side, pit) {
   if (over) { p[6] += left(0); p[13] += left(7); for (let k = 0; k < 6; k++) p[k] = p[k + 7] = 0; }
   return { p, again, over };
 }
-const stones = n => `<span class="g-stones">${'<i></i>'.repeat(Math.min(n, 12))}</span><b>${n}</b>`;
-function mancalaHtml(p, side, canPlay, them) {
-  const mine = side ? 7 : 0, theirs = side ? 0 : 7;
-  const pit = (i, on) => `<button type="button" class="g-pit" ${on ? `data-pit="${i - mine}"` : 'disabled'} aria-label="${p[i]} stones">${stones(p[i])}</button>`;
-  return `<div class="g-mancala"><div class="g-store"><small>${E(them)}</small><b>${p[theirs + 6]}</b></div><div class="g-rows">${[0, 1, 2, 3, 4, 5].map(k => pit(theirs + 5 - k, false) + pit(mine + k, canPlay && p[mine + k] > 0)).join('')}</div><div class="g-store you"><small>You</small><b>${p[mine + 6]}</b></div></div><p class="mini">Your pits are on the right. Stones move down your side toward your store at the bottom. End in your store to go again. End in your own empty pit to capture the stones across from it.</p>`;
-}
 function botMancala(p) {
   const moves = [0, 1, 2, 3, 4, 5].filter(k => p[7 + k]);
   return moves.map(k => { const r = sow(p, 1, k); return [(r.p[13] - p[13]) * 3 + (r.again ? 4 : 0) - (r.p[6] - p[6]) + Math.random(), k]; }).sort((a, b) => b[0] - a[0])[0][1];
 }
 function mancala() {
   let p = [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0], mine = true, over = false;
-  app().innerHTML = `${back}${c.head('Game Room', 'Mancala', 'Practice against the computer.')}<div class="card" data-board></div>`;
-  const box = app().querySelector('[data-board]');
-  const draw = () => {
-    const result = p[6] > p[13] ? 'You win' : p[13] > p[6] ? 'The computer wins' : 'It’s a tie';
-    box.innerHTML = `<p class="g-turn">${over ? `${result}. <button type="button" class="g-btn go" data-new>Play again</button>` : mine ? 'Your turn' : 'Computer is thinking…'}</p>${mancalaHtml(p, 0, mine && !over, 'Computer')}`;
+  app().innerHTML = `${back}${c.head('Game Room', 'Mancala', 'Practice against the computer.')}<div class="card"><p class="g-turn"></p><div data-board></div></div>`;
+  const box = app().querySelector('[data-board]'), line = app().querySelector('.g-turn'), M = window.fccMancala;
+  M.forget('practice');
+  const draw = async () => {
+    line.textContent = over ? '' : mine ? 'Your turn' : 'Computer is thinking…';
+    await M.mount(box, { pits: p, side: 0, them: 'Computer', key: 'practice', sow, onPick: mine && !over ? k => move(0, k) : null });
+    if (!box.isConnected) return;
+    if (over) { line.innerHTML = `${p[6] > p[13] ? 'You win' : p[13] > p[6] ? 'The computer wins' : 'It’s a tie'}. <button type="button" class="g-btn go" data-new>Play again</button>`; line.querySelector('[data-new]').onclick = mancala; if (p[6] > p[13]) window.fccConfetti?.(); }
+    else if (!mine) setTimeout(() => box.isConnected && move(1, botMancala(p)), 700);
   };
-  const move = (side, k) => {
-    const r = sow(p, side, k); p = r.p; over = r.over; mine = r.again ? side === 0 : side === 1; draw();
-    if (!over && !mine) setTimeout(() => box.isConnected && move(1, botMancala(p)), 900);
-  };
-  box.onclick = e => { if (e.target.closest('[data-new]')) return mancala(); const b = e.target.closest('[data-pit]'); if (b && mine && !over) move(0, +b.dataset.pit); };
+  const move = (side, k) => { const r = sow(p, side, k); p = r.p; over = r.over; mine = r.again ? side === 0 : side === 1; draw(); };
   draw();
 }
 
@@ -204,8 +204,10 @@ const LABEL = { S: 'Skip', R: 'Flip', D: '+2', W: 'Wild', F: '+4' };
 const cardText = k => { const [col, v] = k.split(':'); return `${col === 'w' ? '' : COLORS[col] + ' '}${LABEL[v] || v}`; };
 const card = (k, attrs = '') => { const [col, v] = k.split(':'); return `<button type="button" class="g-card ${col}" ${attrs || 'disabled'} aria-label="${cardText(k)}"><b>${LABEL[v] || v}</b></button>`; };
 const playable = (k, top, color) => { const [col, v] = k.split(':'); return col === 'w' || col === color || v === top.split(':')[1]; };
+let seenTop = '';
 function cardsHtml(hand, top, color, canPlay, them, count, note) {
-  return `<p class="mini">${E(them)} has <b>${count}</b> ${count === 1 ? 'card' : 'cards'}${note ? ' · ' + E(note) : ''}</p><div class="g-table">${card(top)}<div><span class="g-color ${color}">Color: ${COLORS[color]}</span>${canPlay ? '<button type="button" class="g-btn" data-draw>Draw a card</button>' : ''}</div></div><div class="g-hand">${hand.map((k, i) => card(k, canPlay && playable(k, top, color) ? `data-card="${i}"` : '')).join('')}</div><p class="mini">Match the color or the number. Skip, Flip, +2 and +4 give you another turn. No card to play? Draw one and your turn ends.</p>`;
+  setTimeout(() => { seenTop = top; });
+  return `<p class="mini">${E(them)} has <b>${count}</b> ${count === 1 ? 'card' : 'cards'}${note ? ' · ' + E(note) : ''}</p><div class="g-table">${card(top).replace('class="g-card ', `class="g-card ${top === seenTop ? '' : 'slap '}`)}<div><span class="g-color ${color}">Color: ${COLORS[color]}</span>${canPlay ? '<button type="button" class="g-btn" data-draw>Draw a card</button>' : ''}</div></div><div class="g-hand">${hand.map((k, i) => card(k, canPlay && playable(k, top, color) ? `data-card="${i}"` : '').replace('<button ', `<button style="--i:${i}" `)).join('')}</div><p class="mini">Match the color or the number. Skip, Flip, +2 and +4 give you another turn. No card to play? Draw one and your turn ends.</p>`;
 }
 const chooseColor = box => new Promise(res => {
   const el = document.createElement('div'); el.className = 'g-pick';
@@ -254,37 +256,21 @@ function cards() {
   draw();
 }
 
-/* ---------- mandala coloring ---------- */
-const PAINT = ['#e4572e', '#f3a712', '#f7d65a', '#76b041', '#00839c', '#1d4e89', '#7b4bb7', '#e86a92', '#8d5a3b', '#101820', '#ffffff'];
-function mandalaSvg(n) {
-  const r = rng(n * 977 + 11), slices = [8, 10, 12][n % 3], step = 360 / slices; let out = '', id = 0;
-  const pt = (rad, deg) => `${(Math.sin(deg * Math.PI / 180) * rad).toFixed(1)} ${(-Math.cos(deg * Math.PI / 180) * rad).toFixed(1)}`;
-  const rings = [190, 152, 112, 74, 40];
-  rings.forEach((R, ri) => {
-    const inner = rings[ri + 1] || 18, offset = ri % 2 ? step / 2 : 0, style = Math.floor(r() * 3);
-    out += `<circle data-f="${id++}" r="${R}"/>`;
-    for (let s = 0; s < slices; s++) {
-      const a = s * step + offset, mid = (R + inner) / 2, half = step * (0.3 + r() * 0.02);
-      if (style === 0) out += `<path data-f="p${ri}-${s}" d="M${pt(inner, a)}Q${pt(mid, a - half * 1.3)} ${pt(R - 3, a)}Q${pt(mid, a + half * 1.3)} ${pt(inner, a)}Z"/><circle data-f="q${ri}-${s}" transform="rotate(${a})" cy="${-mid}" r="${(R - inner) / 8}"/>`;
-      else if (style === 1) out += `<path data-f="p${ri}-${s}" d="M${pt(inner, a - step / 2)}Q${pt(R + 4, a - step / 3)} ${pt(R - 3, a)}Q${pt(R + 4, a + step / 3)} ${pt(inner, a + step / 2)}Z"/><path data-f="q${ri}-${s}" d="M${pt(inner, a)}L${pt(mid, a - half / 2)}L${pt(R - 10, a)}L${pt(mid, a + half / 2)}Z"/>`;
-      else out += `<path data-f="p${ri}-${s}" d="M${pt(mid, a - half)}L${pt(R - 2, a)}L${pt(mid, a + half)}L${pt(inner + 2, a)}Z"/><circle data-f="q${ri}-${s}" transform="rotate(${a + step / 2})" cy="${-mid}" r="${(R - inner) / 5}"/>`;
-    }
-  });
-  return `<svg class="g-mandala" viewBox="-195 -195 390 390" role="img" aria-label="Mandala to color">${out}<circle data-f="c" r="18"/><circle data-f="d" r="8"/></svg>`;
-}
-function mandala(n = 0) {
-  const key = 'fcc-mandala-' + n; let saved = {}, color = PAINT[0];
-  try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-  app().innerHTML = `${back}${c.head('Game Room', 'Mandala coloring', 'Pick a color, then tap a shape. It saves on this phone.')}<div class="card"><div class="g-paints">${PAINT.map((p, i) => `<button type="button" data-paint="${p}" style="--p:${p}" class="${i ? '' : 'on'}" aria-label="${p === '#ffffff' ? 'Eraser' : 'Color ' + (i + 1)}"></button>`).join('')}</div>${mandalaSvg(n)}<p class="g-acts"><button type="button" class="g-btn" data-next>Next design</button><button type="button" class="g-btn" data-clear>Start over</button></p></div>`;
-  const box = app().querySelector('.card');
-  box.querySelectorAll('[data-f]').forEach(el => { if (saved[el.dataset.f]) el.style.fill = saved[el.dataset.f]; });
-  box.onclick = e => {
-    const p = e.target.closest('[data-paint]'), f = e.target.closest('[data-f]');
-    if (p) { color = p.dataset.paint; box.querySelectorAll('[data-paint]').forEach(x => x.classList.toggle('on', x === p)); }
-    else if (f) { f.style.fill = color; saved[f.dataset.f] = color; try { localStorage.setItem(key, JSON.stringify(saved)); } catch {} }
-    else if (e.target.closest('[data-next]')) mandala((n + 1) % 6);
-    else if (e.target.closest('[data-clear]') && confirm('Clear this design?')) { try { localStorage.removeItem(key); } catch {} mandala(n); }
+/* ---------- board games against the computer ---------- */
+function practice(game) {
+  const B = window.fccBoards; let s = B.start(game), mine = true, over = false, win = null; const key = game + Date.now();
+  app().innerHTML = `${back}${c.head('Game Room', NAMES[game], 'Practice against the computer, or go back and challenge someone.')}<div class="card"><p class="g-turn"></p><div data-board></div></div>`;
+  const box = app().querySelector('[data-board]'), line = app().querySelector('.g-turn');
+  const paint = () => {
+    line.innerHTML = over ? `${win === 'h' ? 'You win' : win === 'g' ? 'The computer wins' : 'It’s a tie'}. <button type="button" class="g-btn go" data-new>Play again</button>` : mine ? 'Your turn' : 'Computer is thinking…';
+    if (over) line.querySelector('[data-new]').onclick = () => practice(game);
+    B.draw(box, game, s, 'h', mine && !over ? (a, to) => move('h', a, to) : null, key);
   };
+  const move = (side, a, to) => {
+    const r = B.apply(game, s, side, a, to); s = r.s; over = r.over; win = r.win; mine = r.again ? side === 'h' : side === 'g'; paint(); if (win === 'h') window.fccConfetti?.();
+    if (!over && !mine) setTimeout(() => box.isConnected && move('g', ...B.bot(game, s, 'g')), 700);
+  };
+  paint();
 }
 
 /* ---------- a match against a member ---------- */
@@ -301,15 +287,26 @@ async function match(id) {
   const rematch = () => { const b = box.querySelector('[data-rematch]'); if (b) b.onclick = async () => { b.disabled = true; try { await rpc('game_challenge', { opponent: g.other_id, kind: g.game }); location.hash = '#games'; } catch (e) { b.disabled = false; fail(e); } }; };
   const watch = () => { const stamp = g.updated_at; poll(async () => { const now = (await rpc('my_games')).find(x => x.id === id); if (!now || now.updated_at !== stamp) await match(id); }, 4000); };
   clearInterval(timer);
+  if (g.status === 'done' && g.winner === me && Date.now() - new Date(g.updated_at) < 60000) setTimeout(() => window.fccConfetti?.(), 900);
+  const myTurnOf = x => x.status === 'active' && x.turn === me;
   if (g.status === 'invited') {
     box.innerHTML = g.guest === me ? `<p>${E(them)} challenged you.</p><button type="button" class="primary" data-gyes="${id}">Play</button> <button type="button" class="g-btn" data-gno="${id}">No thanks</button>` : `<p>Waiting for ${E(them)} to accept. You’ll get a notification.</p>`;
     return watch();
   }
   const send = async (fn, args) => { box.style.pointerEvents = 'none'; await rpc(fn, args).catch(fail); box.style.pointerEvents = ''; if (location.hash === '#games/m-' + id) await match(id); };
-  if (g.game === 'mancala') {
+  if (window.fccArcade.games.includes(g.game)) {
+    box.innerHTML = `<p class="g-turn">${result ? `${E(result)}. ${again}` : myTurnOf(g) ? 'Your turn' : E(them) + '’s turn'}</p><div data-play></div>`;
+    rematch();
+    if (g.state.n !== undefined) await window.fccArcade.match(box.querySelector('[data-play]'), g, me, E(them), send);
+  } else if (window.fccBoards.games.includes(g.game)) {
+    const myTurn = g.status === 'active' && g.turn === me, side = g.host === me ? 'h' : 'g';
+    box.innerHTML = `<p class="g-turn">${result ? `${E(result)}. ${again}` : myTurn ? 'Your turn' : E(them) + '’s turn'}</p><div data-play></div>`;
+    if (g.state.b) window.fccBoards.draw(box.querySelector('[data-play]'), g.game, g.state, side, myTurn ? (a, to) => send('board_move', { mid: id, a, b: to ?? null }) : null, id);
+  } else if (g.game === 'mancala') {
     const myTurn = g.status === 'active' && g.turn === me;
-    box.innerHTML = `<p class="g-turn">${result ? `${E(result)}. ${again}` : myTurn ? 'Your turn' : E(them) + '’s turn'}</p>${g.state.pits ? mancalaHtml(g.state.pits, g.host === me ? 0 : 1, myTurn, them) : ''}`;
-    box.onclick = e => { const b = e.target.closest('[data-pit]'); if (b) send('mancala_move', { mid: id, pit: +b.dataset.pit }); };
+    box.innerHTML = `<p class="g-turn">${result ? `${E(result)}. ${again}` : myTurn ? 'Your turn' : E(them) + '’s turn'}</p><div data-play></div>`;
+    rematch();
+    if (g.state.pits) await window.fccMancala.mount(box.querySelector('[data-play]'), { pits: g.state.pits, side: g.host === me ? 0 : 1, them: E(them), key: id, sow, onPick: myTurn ? k => send('mancala_move', { mid: id, pit: k }) : null });
   } else if (g.game === 'cards') {
     const myTurn = g.status === 'active' && g.turn === me, hand = await rpc('cards_hand', { mid: id }).catch(() => null) || [];
     const note = myTurn && g.state.last === 'drew a card' ? them + ' drew a card' : '';
@@ -343,7 +340,7 @@ document.addEventListener('click', async e => {
   const yes = e.target.closest('[data-gyes]'), no = e.target.closest('[data-gno]'), quit = e.target.closest('[data-gquit]'), open = e.target.closest('[data-gchallenge]');
   if (open) {
     const who = open.dataset.gchallenge, el = document.createElement('div'); el.className = 'g-pick';
-    el.innerHTML = `<div class="card"><p>Challenge to what?</p>${['mancala', 'cards', 'words'].map(k => `<button type="button" class="primary" data-k="${k}">${k === 'words' ? 'Word search race' : NAMES[k]}</button>`).join('')}<button type="button" class="g-btn" data-k="">Cancel</button></div>`;
+    el.innerHTML = `<div class="card"><p>Challenge to what?</p>${['pool', 'pong', 'checkers', 'four', 'ttt', 'dots', 'mancala', 'cards', 'words'].map(k => `<button type="button" class="primary" data-k="${k}">${k === 'words' ? 'Word search race' : NAMES[k]}</button>`).join('')}<button type="button" class="g-btn" data-k="">Cancel</button></div>`;
     el.onclick = async ev => {
       const b = ev.target.closest('[data-k]'); if (!b && ev.target !== el) return;
       el.remove(); if (!b?.dataset.k) return;
@@ -373,7 +370,7 @@ function games(ctx, id) {
   c = ctx; stop();
   if (!c.user) { c.app.innerHTML = c.head('Fun', 'Game Room', 'Members only.') + c.gate('play'); return; }
   if (id?.startsWith('m-')) return match(id.slice(2));
-  return ({ words, cross, mancala, cards, mandala: () => mandala() }[id] || lobby)();
+  return ({ words, cross, mancala, cards, pool: () => arcade('pool'), pong: () => arcade('pong'), checkers: () => practice('checkers'), four: () => practice('four'), ttt: () => practice('ttt'), dots: () => practice('dots') }[id] || lobby)();
 }
 (window.fccRoutes ||= {}).games = games;
 
