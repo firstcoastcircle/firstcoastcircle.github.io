@@ -135,7 +135,9 @@ body:has(.dm-chat,.h-chat) main#app{padding-bottom:0}
 #app a.c-mail{display:inline-block;padding:10px 18px;border-radius:99px;background:#00667a;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700;text-decoration:none}
 
 /* automated accounts */
-.auto-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:99px;border:1px solid currentColor;opacity:.7;vertical-align:middle;line-height:1.4}
+.auto-tag{display:inline-flex;align-items:center;gap:4px;margin-left:4px;padding:3px 8px 3px 6px;border-radius:99px;background:#00616f;border:1px solid #d7a22a;color:#fff;font:700 9px 'DM Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;line-height:1.2;cursor:pointer}
+.auto-tag svg{width:11px;height:11px;color:#f2c14e}
+.f-creator b svg,.f-about b svg{width:1.2em;height:1.2em;vertical-align:middle}
 [data-message^="a0700000"]{display:none!important}
 .au-row{display:flex;gap:12px;align-items:center}
 .au-row>div{flex:1;min-width:0}

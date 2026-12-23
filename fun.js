@@ -21,10 +21,11 @@ const MEANING = {
   whiz: 'Scored 5 out of 5 on the daily Jax trivia.', winner: 'Got the most votes in a weekly photo contest.',
   creator: 'This person started First Coast Circle. Only the founder has this badge.', admin: 'Helps run First Coast Circle and reviews reports and requests.',
   page: 'This is the official page of First Coast Circle.',
-  official: 'A checked, official First Coast Circle account.'
+  official: 'A checked, official First Coast Circle account.',
+  auto: 'An official First Coast Circle updates account. Its posts are pulled automatically from public sources, not typed by a person, and nobody can log in to it.'
 };
 function badgeInfo(key) {
-  const [icon, title] = key === 'page' ? ['<x-i n=check></x-i>', 'Official Page'] : key === 'creator' ? ['<x-i n=crown></x-i>', 'Founder &amp; Creator'] : key === 'admin' ? ['<x-i n=lock></x-i>', 'Admin'] : key === 'official' ? ['<x-i n=check></x-i>', 'Official account'] : BADGES[key];
+  const [icon, title] = key === 'page' ? ['<x-i n=check></x-i>', 'Official Page'] : key === 'creator' ? ['<x-i n=crown></x-i>', 'Founder &amp; Creator'] : key === 'admin' ? ['<x-i n=lock></x-i>', 'Admin'] : key === 'official' ? ['<x-i n=check></x-i>', 'Official account'] : key === 'auto' ? ['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.4 16.6a6.5 6.5 0 0 1 0-9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.4 19.6a10.8 10.8 0 0 1 0-15.2M19.6 4.4a10.8 10.8 0 0 1 0 15.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', 'Official Updates'] : BADGES[key];
   document.querySelector('.sheet')?.remove();
   const box = document.createElement('div'); box.className = 'sheet';
   box.innerHTML = `<div class="card f-about" role="dialog" aria-label="About this badge"><b>${icon}</b><h3>${title}</h3><p>${MEANING[key]}</p><button type="button" class="smallbtn">Close</button></div>`;
@@ -42,7 +43,8 @@ document.addEventListener('click', e => {
 const CREATORS = ['3c7b99e5-26d1-4707-a2f3-bde40e288600'];
 const PAGE = '7fe3dddd-c990-4429-85c4-12090fba63ca';
 const OFFICIAL = '<div class="f-creator" data-badge="page" role="button" tabindex="0"><b><x-i n=check></x-i></b><span><strong>Official Page</strong><small>The First Coast Circle account</small></span></div>';
-const banner = id => CREATORS.includes(id) ? CROWN : id === PAGE ? OFFICIAL : '';
+const UPDATES = '<div class="f-creator" data-badge="auto" role="button" tabindex="0"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.4 16.6a6.5 6.5 0 0 1 0-9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.4 19.6a10.8 10.8 0 0 1 0-15.2M19.6 4.4a10.8 10.8 0 0 1 0 15.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></b><span><strong>Official Updates</strong><small>Run by First Coast Circle · posts are automated</small></span></div>';
+const banner = id => CREATORS.includes(id) ? CROWN : id === PAGE ? OFFICIAL : String(id).startsWith('a0700000-') ? UPDATES : '';
 const CROWN = '<div class="f-creator" data-badge="creator" role="button" tabindex="0"><b><x-i n=crown></x-i></b><span><strong>Founder &amp; Creator</strong><small>Started First Coast Circle</small></span></div>';
 const AREAS = { 'Jacksonville': [46, 47], 'Jacksonville Beach': [77, 54], 'Neptune Beach': [78, 46], 'Atlantic Beach': [78, 38], 'Ponte Vedra': [78, 66], 'St. Augustine': [74, 86], 'Orange Park': [39, 62], 'Fleming Island': [40, 71], 'Middleburg': [22, 68], 'St. Johns': [55, 72], 'Fernandina Beach': [72, 9], 'Yulee': [52, 13], 'Callahan': [30, 19], 'Macclenny': [9, 39], 'Palatka': [34, 92] };
 const SPOTS = ['Jacksonville Beach Pier', 'Cummer Museum', 'Jacksonville Zoo and Gardens', 'Riverside Arts Market', 'Little Talbot Island', 'Hanna Park', 'Jacksonville Arboretum', 'Treaty Oak', 'Friendship Fountain', 'Five Points', 'San Marco Square', 'Fort Caroline', 'Kingsley Plantation', 'Boneyard Beach at Big Talbot'];
