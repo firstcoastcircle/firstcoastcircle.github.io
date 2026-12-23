@@ -46,3 +46,4 @@ html.night body #fcc-downtown,html.morning body #fcc-downtown{background:transpa
 html.night body .comment-actions button{color:#6fd3df!important}html.night body .comment-actions button[aria-pressed="true"]{color:#f2c14e!important}
 html.night body button.count-link{color:#a9bdd0!important}
 html.night body .city{color:#a9bdd0!important}
+html.night body .post-meta{color:#6fd3df!important}
