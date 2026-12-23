@@ -186,3 +186,9 @@ html body .socials a{border:1.5px solid #9cc7cd;border-radius:99px;padding:6px 1
 .song-results{margin:6px 0 8px;font-size:13px}
 html body .song-hit{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:6px;padding:6px 10px;border-radius:12px;border:1.5px solid #9cc7cd;background:#fff;color:#006778;font-weight:700;text-align:left}
 .song-hit img{width:40px;height:40px;border-radius:8px}
+.new-post{margin-bottom:13px}
+html body .new-post summary,html body .people-find summary{cursor:pointer;font-weight:800;color:#006778}
+.new-post summary{padding:4px 2px 10px}
+.people-find .person{margin:10px 0 0}.people-find .person button{margin-left:auto}
+#bio-form label{display:block;font-weight:700;margin-bottom:2px}
+.profile-hero a.smallbtn{display:inline-block;margin:10px 0}
