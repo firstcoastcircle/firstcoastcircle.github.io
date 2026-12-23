@@ -126,3 +126,22 @@ html body .tabs a.active>span{background:#006778;box-shadow:0 0 0 1.5px #d7a22a;
 .tabs a{position:relative}.tab-count{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;padding:0 5px;border-radius:99px;background:#d7a22a;color:#101820;font-size:11px;line-height:18px}
 #group-edit label{display:block;font-weight:700;margin:10px 0}#group-edit input,#group-edit textarea,#composer[data-group] textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1.5px solid #9cc7cd;border-radius:10px;font:16px 'DM Sans',sans-serif}
 #composer[data-group] input{display:block;margin:10px 0;max-width:100%}
+
+html body .post-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body [data-act="like"],html body [data-act="repost"]{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;border:1.5px solid #9cc7cd!important;background:#fff!important;color:#006778!important;font-weight:700}
+[data-act="like"]::before,[data-act="repost"]::before{content:'';width:17px;height:17px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+[data-act="like"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.5 3 9.3A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9 2.3C21 15.5 12 21 12 21z'/%3E%3C/svg%3E")}[data-act="repost"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3'/%3E%3C/svg%3E")}
+html body [data-act="like"].on{background:#101820!important;border-color:#d7a22a!important;color:#f2c14e!important}
+html body [data-act="repost"].on{background:#006778!important;border-color:#006778!important;color:#fff!important}
+.burst{position:fixed;z-index:60;width:0;height:0;pointer-events:none}
+.burst b,.burst i,.burst s{position:absolute;left:0;top:0;translate:-50% -50%;font-style:normal;text-decoration:none;line-height:1}
+.burst.like b{font-size:56px;color:#d7a22a;animation:pop-heart .9s ease-out both}
+.burst.like i{font-size:15px;color:#006778;animation:fly .8s ease-out both}.burst.like i:nth-of-type(even){color:#d7a22a}
+.burst.repost b{font-size:38px;font-weight:800;color:#006778;animation:spin-up .9s ease-out both}
+.burst s{width:64px;height:64px;border-radius:50%;border:4px solid #006778;animation:ring .9s ease-out both}
+.burst s+s{border-color:#d7a22a;animation-delay:.15s}
+@keyframes pop-heart{0%{scale:.2;opacity:0}35%{scale:1.2;opacity:1}100%{scale:1;opacity:0;transform:translateY(-55px)}}
+@keyframes fly{from{transform:rotate(var(--a)) translateY(0);opacity:1}to{transform:rotate(var(--a)) translateY(-52px);opacity:0}}
+@keyframes ring{from{scale:.2;opacity:1}to{scale:1.6;opacity:0}}
+@keyframes spin-up{0%{rotate:0deg;opacity:0;scale:.5}30%{opacity:1;scale:1.1}100%{rotate:360deg;opacity:0;scale:1}}
+html body .post-actions .mini{font-size:12.5px;color:#5f7478}
