@@ -62,3 +62,9 @@
 html.night .g-btn{color:#7fd6e4;border-color:#7fd6e4}
 html.night .g-btn.go{background:#00839c;border-color:#00839c;color:#fff}
 html.night .g-list li.hot .g-note,html.night .g-tiles x-i{color:#7fd6e4}
+/* Resources */
+.r-title{scroll-margin-top:80px;margin:22px 4px 10px;font-size:19px}
+.r-jump{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{gap:0}
+html body #app a.g-btn.go,html body #app button.g-btn.go{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:360px){.tabs a{font-size:8px;letter-spacing:-.2px}.tabs a>span{width:34px}}
