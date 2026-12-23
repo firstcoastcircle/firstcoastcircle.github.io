@@ -69,8 +69,14 @@ document.addEventListener('click', e => { if (e.target.closest('[data-accounts]'
 /* ---------- tap a feeling to change it ---------- */
 const FEELS = ['happy', 'excited', 'grateful', 'relaxed', 'loved', 'celebrating', 'motivated', 'thoughtful', 'tired', 'sad'];
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-feel]'); if (!t || !c?.user) return;
+  const t = e.target.closest('[data-feel]'); if (!t) return;
   const { feel, id, now } = t.dataset;
+  if (feel === 'view') return window.fccFeel(now);
+  if (!c?.user) return;
+  if (now) window.fccFeel(now, () => pickFeel(feel, id, now)); else pickFeel(feel, id, now);
+});
+
+function pickFeel(feel, id, now) {
   const box = sheet(`<h3>How are you feeling?</h3><div class="feel-list">${FEELS.map(f => `<button type="button" data-pick="${f}" class="${f === now ? 'on' : ''}">${f}</button>`).join('')}</div>${now ? '<button type="button" class="smallbtn" data-pick="">Remove feeling</button> ' : ''}<button type="button" class="smallbtn" data-aclose>Close</button><p class="mini" role="status"></p>`, 'Feeling');
   box.addEventListener('click', async ev => {
     const pick = ev.target.closest('[data-pick]'); if (!pick) return;
@@ -79,8 +85,9 @@ document.addEventListener('click', e => {
     if (r.error) { box.querySelector('[role="status"]').textContent = value ? 'Could not save. Please try again.' : 'This post only has a feeling, so delete the post instead.'; return; }
     box.remove();
     const y = scrollY; await c.render(); scrollTo(0, y);
+    if (value) window.fccFeel(value);
   });
-});
+}
 
 /* ---------- delete account ---------- */
 async function emptyFolder(bucket, id) {
