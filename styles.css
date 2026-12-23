@@ -522,3 +522,7 @@ html body .w-report button:disabled{background:#006778;color:#fff}
 .w-card li{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
 .w-admin input{width:100%;box-sizing:border-box;margin:4px 0 9px}
 .w-day{display:grid;grid-template-columns:40px 1fr 1fr;gap:8px;align-items:center}
+.w-label{display:block;font:800 11px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#006778;margin-bottom:3px}
+.w-meter .w-ends{display:flex;justify-content:space-between;margin:0 0 3px;font-size:10px;font-weight:700;color:#61766b}
+.w-help{font-size:13px;color:#61766b;margin:0 0 12px}
+.w-time em{display:block;font-size:12px;font-style:normal;font-weight:700;color:#c9661a}
