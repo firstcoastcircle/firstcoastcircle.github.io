@@ -2,7 +2,7 @@
 (() => {
 let c;
 const E = s => c.esc(s);
-const SITE = 'https://firstcoastcircle.github.io/';
+const SITE = 'https://firstcoastcircle.com/';
 const icon = n => `<x-i n=${n}></x-i>`;
 // Details below were taken from each event's official or listing page in December 2026.
 const INFO = {

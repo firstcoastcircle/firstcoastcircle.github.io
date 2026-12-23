@@ -1,6 +1,6 @@
 /* Rules, invite, marketplace, businesses, polls, event suggestions, dating photos */
 (() => {
-const SITE = 'https://firstcoastcircle.github.io/';
+const SITE = 'https://firstcoastcircle.com/';
 let c; // app context: db, user, me, app, esc, head, gate, uploadFile, rich, render
 const E = s => c.esc(s);
 const isAdmin = () => c.me?.is_admin === true;
