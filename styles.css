@@ -116,3 +116,9 @@ html body .smallbtn{border-radius:999px;border:1.5px solid #9cc7cd;padding:7px 1
 .pic-wrap .admin-tag{margin:0}
 html body .top .admin-tag{display:none}
 html body .pic-wrap>:first-child{margin:0}
+
+html body .tabs a>span{display:flex;align-items:center;justify-content:center;width:44px;height:28px;margin:0 auto 2px;border-radius:99px;transition:background .2s}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .tabs a.active>span{background:#006778;box-shadow:0 0 0 1.5px #d7a22a;animation:tab-pop .35s ease}
+@keyframes tab-pop{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){html body .tabs a.active>span{animation:none}}
