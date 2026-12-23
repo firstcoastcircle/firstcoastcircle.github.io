@@ -21,3 +21,32 @@ html body #fcc-downtown {
   background-color: #e8f1ff !important;
   opacity: 1 !important;
 }
+
+/* Sign up and log in */
+.join{font-family:'Plus Jakarta Sans',sans-serif;max-width:460px;margin:0 auto;color:#2b1b3d}
+.join-hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 24px 58px;color:#fff;background:linear-gradient(120deg,#3b1d6e,#a2348f,#ff6f61,#ffb45c);background-size:300% 300%;animation:join-flow 12s ease-in-out infinite,join-up .6s ease both}
+.join .join-hero h1{position:relative;margin:0 0 6px;font:800 36px/1.1 'Fraunces',serif;color:#fff}
+.join .join-hero p{position:relative;margin:0;font-weight:500}
+.join-hero i{position:absolute;border-radius:50%;border:2px solid #ffffff55;animation:join-float 9s ease-in-out infinite}
+.join-hero i:nth-child(1){width:150px;height:150px;right:-40px;top:-50px}
+.join-hero i:nth-child(2){width:80px;height:80px;right:60px;bottom:-30px;animation-delay:-3s}
+.join-hero i:nth-child(3){width:38px;height:38px;right:28px;top:70px;animation-delay:-6s}
+.join-card{position:relative;margin:-32px 12px 0;padding:18px;border-radius:24px;background:#fffaf6;box-shadow:0 18px 45px #3b1d6e26;animation:join-up .6s .12s ease both}
+.join-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin-bottom:18px;border-radius:99px;background:#f3e8f4}
+.join .join-switch a{text-align:center;text-decoration:none;padding:10px;border-radius:99px;font-weight:700;color:#6b4a7d!important}
+.join .join-switch a.on{background:#3b1d6e;color:#fff!important}
+.join .join-field{display:block;margin:0;animation:join-up .5s .22s ease both}
+.join .join-field>span{display:block;margin-bottom:6px;font-weight:700}
+.join-input{display:flex;align-items:center;border:2px solid #eadbea;border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.join-input:focus-within{border-color:#a2348f;box-shadow:0 0 0 5px #a2348f1f;transform:translateY(-2px)}
+.join #authform .join-input input{flex:1;min-width:0;margin:0;padding:15px;border:0;outline:0;background:transparent;font:500 16px 'Plus Jakarta Sans',sans-serif;color:#2b1b3d}
+.join-eye{border:0;background:none;padding:12px 15px;color:#a2348f;font-weight:700}
+.join small{display:block;margin-top:5px;font-size:12px;color:#806b8c}
+.join #authform .primary{padding:16px;border:0;border-radius:16px;font:800 17px 'Plus Jakarta Sans',sans-serif;color:#fff!important;background:linear-gradient(100deg,#a2348f,#ff6f61,#a2348f)!important;background-size:200% 100%!important;animation:join-flow 5s linear infinite}
+.join #authform .primary:active{transform:scale(.97)}
+.join #authform .primary:disabled{opacity:.6}
+.join #authmsg{min-height:20px;margin:0;text-align:center;font-weight:600;color:#a2348f}
+@keyframes join-flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes join-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes join-float{50%{transform:translateY(14px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.join,.join *{animation:none!important;transition:none!important}}
