@@ -129,3 +129,7 @@ html.night .b-dots .on i{background:#fff}
 main#app{padding-bottom:16px}
 body:has(.dm-chat,.h-chat) .site-foot{display:none}
 body:has(.dm-chat,.h-chat) main#app{padding-bottom:0}
+
+/* contact page */
+#app .c-doc h3 a{overflow-wrap:anywhere;font-size:16px}
+#app a.c-mail{display:inline-block;padding:10px 18px;border-radius:99px;background:#00667a;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700;text-decoration:none}

@@ -30,6 +30,23 @@ function rules() {
     <p>Admins may remove content or ban accounts that break these rules. Use <b>Report</b> to flag a problem and <b>Block</b> to stop seeing someone.</p></section>`;
 }
 
+function contact() {
+  const box = (mail, lead, items) => `<section class="card c-doc"><h3><a href="mailto:${mail}">${mail}</a></h3><p>${lead}</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul><p><a class="c-mail" href="mailto:${mail}">Email us</a></p></section>`;
+  c.app.innerHTML = c.head('Community', 'Contact Us', 'We’d love to hear from you. Pick the email that fits.') +
+    box('hello@firstcoastcircle.com', 'For saying hi and working with us:', [
+      'Questions about First Coast Circle',
+      'Ideas for new features, groups or events',
+      'Local businesses, event hosts or organizations that want to be featured or partner',
+      'Press and community shout-outs']) +
+    box('support@firstcoastcircle.com', 'For when you need help:', [
+      'Trouble signing up, logging in or resetting your password',
+      'Something on the site isn’t working',
+      'Reporting a member, post or message',
+      'Account or privacy concerns, including deleting your account',
+      'Wrong info on an event, business or resource']) +
+    `<section class="card c-doc"><p><b>When you write,</b> include your username, what happened and a screenshot if you have one. Never send your password.</p><p><b>In an emergency, call 911.</b> These inboxes aren’t monitored around the clock.</p></section>`;
+}
+
 function invite() {
   c.app.innerHTML = c.head('Community', 'Invite a neighbor', 'Grow your circle.') +
     `<section class="card c-center"><img class="c-qr" src="invite-qr.png" alt="QR code for First Coast Circle"><p>Scan to open First Coast Circle</p><p class="mini">${SITE}</p>
@@ -343,6 +360,7 @@ document.addEventListener('submit', async ev => {
 window.fccRoutes = {
   dating: (ctx, sub) => { c = ctx; return dating(sub); },
   rules: ctx => { c = ctx; rules(); },
+  contact: ctx => { c = ctx; contact(); },
   invite: ctx => { c = ctx; invite(); },
   market: (ctx, sub) => { c = ctx; return market(sub); },
   businesses: ctx => { c = ctx; return businesses(); },
