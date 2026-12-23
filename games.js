@@ -378,7 +378,7 @@ const after = window.fccAfter;
 window.fccAfter = async ctx => {
   await after?.(ctx); c = ctx;
   const [page, id] = location.hash.slice(1).split('/');
-  if (page === 'profile' && ctx.user && id && id !== 'me' && id !== ctx.user.id && !id.startsWith('f1000000-') && !ctx.app.querySelector('[data-gchallenge]'))
+  if (page === 'profile' && ctx.user && id && id !== 'me' && id !== ctx.user.id && !id.startsWith('f1000000-') && !id.startsWith('a0700000-') && !ctx.app.querySelector('[data-gchallenge]'))
     ctx.app.querySelector('.card')?.insertAdjacentHTML('beforeend', `<button type="button" class="g-btn go g-wide" data-gchallenge="${E(id)}">Challenge to a game</button>`);
 };
 })();
