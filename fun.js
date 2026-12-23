@@ -154,7 +154,6 @@ function viewStory(id, i = 0) {
 function holiday() {
   const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
   if ((m === 12 && day === 31) || (m === 1 && day === 1) || (m === 7 && day === 4)) return { name: 'fireworks', kind: 'burst' };
-  if (m === 12) return { name: 'snow', kind: 'fall' };
   if (m === 10 && day >= 24) return { name: 'Halloween', kind: 'fall halloween' };
   if (m === 2 && day === 14) return { name: 'hearts', kind: 'fall hearts' };
   if (m === 3 && day === 17) return { name: 'clovers', kind: 'fall clovers' };
