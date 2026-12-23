@@ -423,3 +423,10 @@ html body .m-menu a{display:flex;flex-direction:column;gap:6px;position:relative
 .m-menu a x-i{margin:0;width:24px;height:24px;color:#006778}.m-menu a b{position:absolute;top:10px;right:10px;background:#d7a22a;border-radius:99px;min-width:20px;padding:0 6px;text-align:center;font-size:11px;line-height:20px}
 html body .m-menu .m-wide{width:100%;margin-top:18px;border:0;border-radius:14px;background:#e2eaec;color:#101820;padding:13px;font:700 14px 'DM Sans',sans-serif}
 #h-send{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* edge-to-edge posts, like Instagram (phones) */
+@media (max-width:720px){
+html body #app article.card:has(.post-actions){width:100vw;max-width:100vw;box-sizing:border-box;margin:0 0 8px calc(50% - 50vw);padding:12px 14px;border-radius:0;border-width:1px 0;box-shadow:none}
+html body #app article.card .post-media{display:block;width:calc(100% + 28px);max-width:none;margin:10px -14px;border-radius:0;height:auto;max-height:125vw}
+html body #app article.card img.post-media{object-fit:cover;cursor:zoom-in}
+html body #app article.card video.post-media{object-fit:contain;background:#000}
+}
