@@ -12,7 +12,7 @@ function open() {
   const groups = member ? [
     ['You', [['#profile/me', 'users', 'My profile'], ['#dating/me', 'heart', 'My dating profile'], ['#account', 'edit', 'Edit profile']]],
     ['Connect', [['#groups', 'userplus', 'Groups', count('groups')], ['#dating', 'heartf', 'Dating', count('dating')], ['#dms', 'send', 'Messages', count('dms')], ['#chat', 'chat', 'Chat room']]],
-    ['Explore', [['#events', 'calendar', 'Events'], ['#cities', 'map', 'City circles'], ['#market', 'bag', 'Market'], ['#businesses', 'star', 'Businesses'], ['#passport', 'pin', 'Jax Passport']]],
+    ['Explore', [['#where', 'pin', 'Where To Next?'], ['#events', 'calendar', 'Events'], ['#cities', 'map', 'City circles'], ['#market', 'bag', 'Market'], ['#businesses', 'star', 'Businesses'], ['#passport', 'map', 'Jax Passport']]],
     ['Fun', [['#fun', 'grid', 'All fun stuff'], ['#picks', 'trophy', 'Game day picks'], ['#contest', 'camera', 'Photo contest'], ['#trivia', 'bulb', 'Jax trivia']]],
     ['More', [['#invite', 'userplus', 'Invite friends'], ['#rules', 'doc', 'Community rules'], ...(c.me?.is_admin ? [['#admin', 'lock', 'Admin', count('admin')]] : [])]]
   ] : [['Welcome', [['#signup', 'userplus', 'Create account'], ['#login', 'users', 'Log in'], ['#events', 'calendar', 'Events'], ['#rules', 'doc', 'Community rules']]]];

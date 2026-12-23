@@ -496,3 +496,29 @@ html body .people-search input{flex:1;min-width:0;border:0;outline:0;background:
 .ps-results strong,.ps-results small{display:block}
 .ps-results small{color:#61766b}
 .real-name{font:700 16px 'DM Sans',sans-serif;color:#123f4a;margin:0 0 4px}
+/* where to next */
+.w-note{background:#fff6dd;border:1px solid #e9c976;border-radius:12px;padding:9px 13px;font-size:13px;color:#6b4d00}
+.w-card header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.w-card h3{margin:0;color:#006778}
+.w-card header p{margin:3px 0 0}
+.w-pill{white-space:nowrap;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;color:#fff;background:#8a9598}
+.w-pill.open{background:#12856f}.w-pill.soon{background:#c9661a}
+.w-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.w-time b{display:block;font:800 21px 'DM Sans',sans-serif;color:#123f4a}
+.w-time span{font-size:13px;color:#61766b}
+.w-meter{width:132px;flex:0 0 132px;text-align:center;color:#123f4a}
+.w-meter svg{display:block;width:100%}
+.w-meter.off svg{opacity:.3}
+.w-meter strong,.w-meter small{display:block;font-size:13px}
+.w-meter small{font-size:11px;color:#61766b}
+.w-needle{transform-origin:60px 58px;animation:w-swing .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes w-swing{from{rotate:-60deg}}
+.w-ask{margin:0 0 7px;font-size:13px;color:#61766b}
+.w-report{display:flex;gap:8px;margin-bottom:10px}
+html body .w-report button{flex:1;border:1.5px solid #9cc7cd;background:#fff;color:#006778;border-radius:99px;padding:9px 4px;font:700 13px 'DM Sans',sans-serif}
+html body .w-report button:disabled{background:#006778;color:#fff}
+.w-card summary{cursor:pointer;color:#006778;font-weight:700;font-size:13px}
+.w-card ul{list-style:none;padding:0;margin:8px 0}
+.w-card li{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.w-admin input{width:100%;box-sizing:border-box;margin:4px 0 9px}
+.w-day{display:grid;grid-template-columns:40px 1fr 1fr;gap:8px;align-items:center}
