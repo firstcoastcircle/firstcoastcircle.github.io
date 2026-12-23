@@ -49,6 +49,12 @@ html.night body .city{color:#a9bdd0!important}
 html.night body .post-meta{color:#6fd3df!important}
 html.night body .vibe{color:#6fd3df!important}html.night body a.note{color:#e6eef5!important}
 html.night body :is(.new-post,.people-find) summary{color:#6fd3df!important}
-html.night body .dm-list .bubble:not(.mine){background:#1a2c45!important;color:#e6eef5!important}
+
 html.night body .safety button{color:#e3a8a8!important}
 html.night body :is(#f-badges span){background:#16233a!important;color:#f2c14e!important}
+
+html.night body :is(.dm-inbox,.dm-chat,.dm-menu div){background:#0f1c30!important;color:#e6eef5!important;border-color:#24395a!important}
+html.night body .dm-list .bubble:not(.mine){background:#1c2f4c!important;color:#e6eef5!important}
+html.night body :is(.dm-thread.unread b,.dm-thread.unread em){color:#fff!important}
+html.night body #dm-form{border-color:#2c4468}
+html.night body #dm-form button{color:#f2c14e!important}
