@@ -430,3 +430,13 @@ html body #app article.card .post-media{display:block;width:calc(100% + 28px);ma
 html body #app article.card img.post-media{object-fit:cover;cursor:zoom-in}
 html body #app article.card video.post-media{object-fit:contain;background:#000}
 }
+/* several photos in one post */
+.post-slides{position:relative;margin:10px 0}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+html body #app article.card .slides img.post-media{flex:0 0 100%;width:100%;margin:0;aspect-ratio:1;height:auto;max-height:none;object-fit:cover;border-radius:0;scroll-snap-align:center;scroll-snap-stop:always}
+.slide-count{position:absolute;top:10px;right:10px;background:#101820cc;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.slide-dots{display:flex;justify-content:center;gap:5px;padding-top:8px}.slide-dots i{width:6px;height:6px;border-radius:50%;background:#b9c9cc}.slide-dots i.on{background:#006778}
+@media (max-width:720px){.post-slides{margin:10px -14px}}
+.media-preview.many{display:flex;gap:8px;overflow-x:auto}.media-preview.many img{flex:0 0 110px;width:110px;height:110px;object-fit:cover;border-radius:10px;margin:0}
+html body .tabs a>span.m-face img,html body .tabs a>span.m-face i{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #56707a;display:grid;place-items:center;background:#006778;color:#fff;font:800 12px 'DM Sans',sans-serif}
+html body .tabs a.active>span.m-face{background:none;box-shadow:none}
+html body .tabs a.active>span.m-face img,html body .tabs a.active>span.m-face i{border-color:#f2c14e}

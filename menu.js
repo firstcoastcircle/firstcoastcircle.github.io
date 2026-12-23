@@ -31,6 +31,18 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 // a gold dot on the logo when something in the menu is waiting
 function dot() { document.querySelector('.top .brand')?.classList.toggle('m-new', ['groups', 'dating', 'admin'].some(count)); }
 
+// your picture on the Profile button
+let blank;
+function face() {
+  const span = document.querySelector('.tabs [data-tab="profile"] > span'); if (!span) return;
+  blank ??= span.innerHTML;
+  const me = c?.user && c.me, key = me ? me.avatar_url || me.username : '';
+  if (span.dataset.face === key) return;
+  span.dataset.face = key;
+  span.classList.toggle('m-face', !!me);
+  span.innerHTML = !me ? blank : me.avatar_url ? `<img src="${E(me.avatar_url)}" alt="">` : `<i>${E((me.username || '?')[0].toUpperCase())}</i>`;
+}
+
 let last = scrollY;
 const show = () => document.body.classList.remove('nav-hide');
 addEventListener('scroll', () => {
@@ -44,5 +56,5 @@ addEventListener('hashchange', () => { close(); show(); });
 document.addEventListener('focusin', e => { if (e.target.closest?.('.tabs')) show(); });
 
 const after = window.fccAfter;
-window.fccAfter = async ctx => { await after?.(ctx); c = ctx; dot(); };
+window.fccAfter = async ctx => { await after?.(ctx); c = ctx; dot(); face(); };
 })();
