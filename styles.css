@@ -286,3 +286,8 @@ html body #dm-form input{flex:1;min-width:0;border:0;outline:0;background:transp
 html body #dm-form button{background:none!important;border:0;box-shadow:none;color:#006778!important;font:800 15px 'DM Sans',sans-serif;padding:8px 10px}
 html body #dm-form:has(input:invalid) button{opacity:.4}
 body:has(.dm-chat) :is(.night-toggle,.f-toggle,.f-holiday){display:none}
+.f-creator{display:flex;gap:12px;align-items:center;margin:10px 0;padding:14px 16px;border-radius:18px;border:2px solid #b8861b;color:#101820;background:linear-gradient(110deg,#d7a22a 0%,#f6d875 35%,#fff3bd 50%,#f6d875 65%,#d7a22a 100%);background-size:220% 100%;animation:f-shine 3.5s linear infinite;box-shadow:0 6px 18px #d7a22a66}
+.f-creator b{font-size:32px}.f-creator strong{display:block;font-size:17px}.f-creator small{font-weight:600}
+@keyframes f-shine{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.f-creator{animation:none}}
+.profile-hero .f-creator{justify-content:center;text-align:left;margin:12px 14px}.profile-hero #f-badges{justify-content:center}

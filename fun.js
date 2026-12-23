@@ -14,6 +14,9 @@ const BADGES = {
   welcomer: ['👋', 'Welcomer', 'Commented on 5 neighbors’ posts'], event_goer: ['🎟️', 'Event goer', 'RSVP’d going'], down: ['🙌', 'Always down', 'Joined a plan'],
   whiz: ['🧠', 'Jax whiz', '5 out of 5 in trivia'], winner: ['🏆', 'Photo winner', 'Won a weekly contest']
 };
+// the site's founder: only these two accounts (@firstcoastcircle and @Leesh_leesh28)
+const CREATORS = ['7fe3dddd-c990-4429-85c4-12090fba63ca', '3c7b99e5-26d1-4707-a2f3-bde40e288600'];
+const CROWN = '<div class="f-creator"><b>👑</b><span><strong>Founder &amp; Creator</strong><small>Started First Coast Circle</small></span></div>';
 const AREAS = { 'Jacksonville': [46, 47], 'Jacksonville Beach': [77, 54], 'Neptune Beach': [78, 46], 'Atlantic Beach': [78, 38], 'Ponte Vedra': [78, 66], 'St. Augustine': [74, 86], 'Orange Park': [39, 62], 'Fleming Island': [40, 71], 'Middleburg': [22, 68], 'St. Johns': [55, 72], 'Fernandina Beach': [72, 9], 'Yulee': [52, 13], 'Callahan': [30, 19], 'Macclenny': [9, 39], 'Palatka': [34, 92] };
 const SPOTS = ['Jacksonville Beach Pier', 'Cummer Museum', 'Jacksonville Zoo and Gardens', 'Riverside Arts Market', 'Little Talbot Island', 'Hanna Park', 'Jacksonville Arboretum', 'Treaty Oak', 'Friendship Fountain', 'Five Points', 'San Marco Square', 'Fort Caroline', 'Kingsley Plantation', 'Boneyard Beach at Big Talbot'];
 
@@ -30,7 +33,7 @@ async function badges() {
   if (need('Badges', 'earn badges')) return;
   const at = here(), mine = await badgeList(c.user.id);
   if (here() !== at) return;
-  c.app.innerHTML = back + c.head('Fun', 'Badges', `You have ${mine.length} of ${Object.keys(BADGES).length}.`) +
+  c.app.innerHTML = back + c.head('Fun', 'Badges', `You have ${mine.length} of ${Object.keys(BADGES).length}.`) + (CREATORS.includes(c.user.id) ? CROWN : '') +
     Object.entries(BADGES).map(([k, [i, t, h]]) => `<section class="card f-badge ${mine.includes(k) ? '' : 'locked'}"><b>${i}</b><span><strong>${t}</strong><small>${h}${mine.includes(k) ? ' · Earned ✓' : ''}</small></span></section>`).join('');
 }
 
@@ -184,9 +187,11 @@ async function after(ctx) {
   }
   if (at === 'profile') {
     const who = !id || id === 'me' ? c.user.id : id, start = here(), mine = await badgeList(who);
-    const card = c.app.querySelector('.card');
+    const card = c.app.querySelector('.profile-hero .city') || c.app.querySelector('.card');
+    if (here() === start && card && CREATORS.includes(who) && !c.app.querySelector('.f-creator'))
+      card.insertAdjacentHTML('afterend', CROWN);
     if (here() === start && mine.length && card && !document.getElementById('f-badges'))
-      card.insertAdjacentHTML('afterend', `<div id="f-badges">${mine.map(k => BADGES[k] ? `<span title="${BADGES[k][2]}">${BADGES[k][0]} ${BADGES[k][1]}</span>` : '').join('')}</div>`);
+      (c.app.querySelector('.f-creator') || card).insertAdjacentHTML('afterend', `<div id="f-badges">${mine.map(k => BADGES[k] ? `<span title="${BADGES[k][2]}">${BADGES[k][0]} ${BADGES[k][1]}</span>` : '').join('')}</div>`);
   }
 }
 
