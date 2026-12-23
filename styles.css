@@ -112,3 +112,7 @@ html body .smallbtn{border-radius:999px;border:1.5px solid #9cc7cd;padding:7px 1
 .guide-chat form{display:flex;gap:8px}.guide-chat input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1.5px solid #9cc7cd;font-size:16px}
 .guide-msg{width:fit-content;max-width:85%;padding:9px 12px;border-radius:14px;background:#e2eff1}.guide-msg.me{margin-left:auto;background:#006778;color:#fff}
 .admin-tag{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:99px;background:#101820;border:1px solid #d7a22a;color:#f2c14e;font:700 10px 'DM Sans',sans-serif;vertical-align:middle;letter-spacing:.04em}
+.pic-wrap{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}.pic-wrap>:first-child{flex:0 0 auto}
+.pic-wrap .admin-tag{margin:0}
+html body .top .admin-tag{display:none}
+html body .pic-wrap>:first-child{margin:0}
