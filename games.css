@@ -124,8 +124,8 @@ html.night .b-dots .on i{background:#fff}
 @media(prefers-reduced-motion:reduce){.g-hand .g-card,.g-card.slap,.mc-hit.can{animation:none}}
 
 /* contact line at the bottom of pages */
-.site-foot{text-align:center;font-size:12px;line-height:1.9;padding:0 16px 12px;opacity:.8}
-.site-foot a{color:inherit;font-weight:700;white-space:nowrap}
+.site-foot{text-align:center;font-size:13px;line-height:1.9;padding:0 16px 12px}
+.site-foot a{color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 6px}
 main#app{padding-bottom:16px}
 body:has(.dm-chat,.h-chat) .site-foot{display:none}
 body:has(.dm-chat,.h-chat) main#app{padding-bottom:0}
