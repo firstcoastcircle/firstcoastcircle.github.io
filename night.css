@@ -61,3 +61,5 @@ html.night body #dm-form button{color:#f2c14e!important}
 html.night body :is(.e-actions>*,.e-filters button){background:#16233a!important;color:#e6eef5!important;border-color:#2c4468!important}
 html.night body .e-filters button.on{background:#d7a22a!important;color:#101820!important}
 html.night body .e-facts div{border-color:#24395a}
+html.night body :is(.h-chat>header,.h-msg:not(.mine) p,.h-stamp){background:#16233a!important;color:#e6eef5!important;border-color:#2c4468!important}
+html.night body .h-stamp.got{border-color:#d7a22a!important}
