@@ -76,3 +76,6 @@ html.night body .comment-box input{background:#16233a;color:#e6eef5;border-color
 html.night body #app :is(.post-top .who a,.comment-name,.who-link),html.night body .sheet .who-link{color:#e6eef5!important}
 html.night body :is(.v-answer input,#v-host input,#v-vote input,#v-post input,#v-post textarea,#v-post select){background:#16233a;color:#e6eef5;border-color:#2c4468}
 html.night body .feel-btn{color:#6fd3df}
+html.night body .people-search label,html.night body .ps-results:not(:empty){background:#13242f;border-color:#2a4a57}
+html.night body .people-search input,html.night body .real-name{color:#eef6f8}
+html.night body .ps-results a{color:#6fd3df}
