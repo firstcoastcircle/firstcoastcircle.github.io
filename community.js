@@ -18,8 +18,8 @@ const empty = t => `<div class="card empty">${t}</div>`;
 
 function rules() {
   const li = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
-  c.app.innerHTML = c.head('Community', 'Rules and privacy', 'Short and plain.') +
-    `<section class="card c-doc"><h3>Community rules</h3>${li([
+  c.app.innerHTML = c.head('Community', 'Community rules', 'Short and plain.') +
+    `<section class="card c-doc">${li([
       'Be kind. No harassment, bullying or hate.',
       'Be yourself. No fake or impersonation accounts.',
       'No scams, spam or anything illegal.',
@@ -27,15 +27,7 @@ function rules() {
       'Don’t share other people’s private information.',
       'Dating is for adults 18 and over only.',
       'Meeting someone from the site or buying from a listing? Meet in a public place and tell someone where you’re going.'])}
-    <p>Admins may remove content or ban accounts that break these rules. Use <b>Report</b> to flag a problem and <b>Block</b> to stop seeing someone.</p></section>
-    <section class="card c-doc"><h3>Your privacy</h3>${li([
-      'Your sign-in email is not shown to other members.',
-      'You choose whether your profile is public or private, and whether your likes show.',
-      '<b>Site admins can read direct messages and dating messages</b>, and see reports.',
-      'Photos and videos in posts, profiles, businesses and listings can be opened by anyone who has the file’s link.',
-      'Dating photos are stored privately, for members who have opted in to Dating.',
-      'Data is stored with Supabase and the site is hosted on GitHub Pages. Fonts and code libraries load from Google and esm.sh. Song searches are sent to Apple or Deezer.',
-      'Want your account and data deleted? Message @firstcoastcircle.'])}</section>`;
+    <p>Admins may remove content or ban accounts that break these rules. Use <b>Report</b> to flag a problem and <b>Block</b> to stop seeing someone.</p></section>`;
 }
 
 function invite() {
@@ -257,10 +249,10 @@ async function after(ctx) {
   c = ctx;
   const [page = 'feed', sub] = location.hash.slice(1).split('/'), at = page || 'feed';
   if ((at === 'signup' || at === 'login') && !document.getElementById('c-rules'))
-    c.app.insertAdjacentHTML('beforeend', '<p class="c-center" id="c-rules"><a href="#rules">Community rules and privacy</a></p>');
+    c.app.insertAdjacentHTML('beforeend', '<p class="c-center" id="c-rules"><a href="#rules">Community rules</a></p>');
   if (at === 'events' && !sub && c.user && !document.getElementById('c-suggest'))
     c.app.insertAdjacentHTML('afterbegin', '<p id="c-suggest"><a class="smallbtn c-btn" href="#suggest">＋ Suggest an event</a></p>');
-  if (at === 'account') c.app.insertAdjacentHTML('beforeend', '<p class="c-center"><a href="#rules">Community rules and privacy</a></p>');
+  if (at === 'account') c.app.insertAdjacentHTML('beforeend', '<p class="c-center"><a href="#rules">Community rules</a></p>');
   if (!c.user) return;
   if (at === 'feed' && !document.getElementById('c-hub')) {
     const poll = await pollCard();
