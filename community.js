@@ -257,7 +257,7 @@ async function after(ctx) {
   if (at === 'feed' && !document.getElementById('c-hub')) {
     const poll = await pollCard();
     if ((location.hash.slice(1) || 'feed') !== 'feed' || document.getElementById('c-hub')) return;
-    c.app.insertAdjacentHTML('afterbegin', `<div id="c-hub"><nav class="c-chips" aria-label="Community"><a href="#market"><x-i n=bag></x-i>Market</a><a href="#businesses"><x-i n=star></x-i>Businesses</a><a href="#invite"><x-i n=send></x-i>Invite</a><a href="#rules"><x-i n=doc></x-i>Rules</a></nav>${poll}</div>`);
+    c.app.insertAdjacentHTML('afterbegin', `<div id="c-hub">${poll}</div>`);
   }
   if (at === 'admin' && !sub && isAdmin()) {
     const [b, e] = await Promise.all(['businesses', 'event_submissions'].map(t => c.db.from(t).select('id').eq('status', 'pending')));
