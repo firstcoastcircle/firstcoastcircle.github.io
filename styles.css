@@ -457,3 +457,6 @@ html body #app .post-top .who strong{font-size:15px;font-weight:700}
 html body #app :is(.post-top .who a,.comment-name,.who-link){color:#101820}
 html body .sheet .who-link{color:#101820}
 html body .profile-hero h2,html body .page-head h1{font-weight:700;letter-spacing:-.01em}
+/* long song names wrap onto more lines instead of being cut off */
+html body .song-play{border-radius:18px;text-align:left;max-width:100%}
+html body .song-play .a-song{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
