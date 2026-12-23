@@ -14,9 +14,36 @@ const BADGES = {
   welcomer: ['<x-i n=userplus></x-i>', 'Welcomer', 'Commented on 5 neighbors’ posts'], event_goer: ['<x-i n=ticket></x-i>', 'Event goer', 'RSVP’d going'], down: ['<x-i n=hand></x-i>', 'Always down', 'Joined a plan'],
   whiz: ['<x-i n=bulb></x-i>', 'Jax whiz', '5 out of 5 in trivia'], winner: ['<x-i n=trophy></x-i>', 'Photo winner', 'Won a weekly contest']
 };
-// the site's founder: only these two accounts (@firstcoastcircle and @Leesh_leesh28)
-const CREATORS = ['7fe3dddd-c990-4429-85c4-12090fba63ca', '3c7b99e5-26d1-4707-a2f3-bde40e288600'];
-const CROWN = '<div class="f-creator"><b><x-i n=crown></x-i></b><span><strong>Founder &amp; Creator</strong><small>Started First Coast Circle</small></span></div>';
+// what each badge means, shown when someone taps it
+const MEANING = {
+  founder: 'Joined First Coast Circle early, before April 1, 2027.', first_post: 'Has shared at least one post.', regular: 'Has shared 10 or more posts.',
+  welcomer: 'Has commented on 5 or more posts by other neighbors.', event_goer: 'Has tapped Going on an event.', down: 'Has joined a plan on the I’m down board.',
+  whiz: 'Scored 5 out of 5 on the daily Jax trivia.', winner: 'Got the most votes in a weekly photo contest.',
+  creator: 'This person started First Coast Circle. Only the founder has this badge.', admin: 'Helps run First Coast Circle and reviews reports and requests.',
+  page: 'This is the official page of First Coast Circle.',
+  official: 'A checked, official First Coast Circle account.'
+};
+function badgeInfo(key) {
+  const [icon, title] = key === 'page' ? ['<x-i n=check></x-i>', 'Official Page'] : key === 'creator' ? ['<x-i n=crown></x-i>', 'Founder &amp; Creator'] : key === 'admin' ? ['<x-i n=lock></x-i>', 'Admin'] : key === 'official' ? ['<x-i n=check></x-i>', 'Official account'] : BADGES[key];
+  document.querySelector('.sheet')?.remove();
+  const box = document.createElement('div'); box.className = 'sheet';
+  box.innerHTML = `<div class="card f-about" role="dialog" aria-label="About this badge"><b>${icon}</b><h3>${title}</h3><p>${MEANING[key]}</p><button type="button" class="smallbtn">Close</button></div>`;
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('button')) box.remove(); });
+  document.body.append(box);
+}
+window.addEventListener('hashchange', () => document.querySelector('.f-about')?.closest('.sheet').remove());
+document.addEventListener('click', e => {
+  const tag = e.target.closest('[data-badge], .profile-hero .admin-tag, .profile-hero .verified-badge');
+  if (!tag) return;
+  e.preventDefault();
+  badgeInfo(tag.dataset.badge || (tag.classList.contains('admin-tag') ? 'admin' : 'official'));
+});
+// @Leesh_leesh28 is the founder; @firstcoastcircle is the site's own page
+const CREATORS = ['3c7b99e5-26d1-4707-a2f3-bde40e288600'];
+const PAGE = '7fe3dddd-c990-4429-85c4-12090fba63ca';
+const OFFICIAL = '<div class="f-creator" data-badge="page" role="button" tabindex="0"><b><x-i n=check></x-i></b><span><strong>Official Page</strong><small>The First Coast Circle account</small></span></div>';
+const banner = id => CREATORS.includes(id) ? CROWN : id === PAGE ? OFFICIAL : '';
+const CROWN = '<div class="f-creator" data-badge="creator" role="button" tabindex="0"><b><x-i n=crown></x-i></b><span><strong>Founder &amp; Creator</strong><small>Started First Coast Circle</small></span></div>';
 const AREAS = { 'Jacksonville': [46, 47], 'Jacksonville Beach': [77, 54], 'Neptune Beach': [78, 46], 'Atlantic Beach': [78, 38], 'Ponte Vedra': [78, 66], 'St. Augustine': [74, 86], 'Orange Park': [39, 62], 'Fleming Island': [40, 71], 'Middleburg': [22, 68], 'St. Johns': [55, 72], 'Fernandina Beach': [72, 9], 'Yulee': [52, 13], 'Callahan': [30, 19], 'Macclenny': [9, 39], 'Palatka': [34, 92] };
 const SPOTS = ['Jacksonville Beach Pier', 'Cummer Museum', 'Jacksonville Zoo and Gardens', 'Riverside Arts Market', 'Little Talbot Island', 'Hanna Park', 'Jacksonville Arboretum', 'Treaty Oak', 'Friendship Fountain', 'Five Points', 'San Marco Square', 'Fort Caroline', 'Kingsley Plantation', 'Boneyard Beach at Big Talbot'];
 
@@ -33,8 +60,8 @@ async function badges() {
   if (need('Badges', 'earn badges')) return;
   const at = here(), mine = await badgeList(c.user.id);
   if (here() !== at) return;
-  c.app.innerHTML = back + c.head('Fun', 'Badges', `You have ${mine.length} of ${Object.keys(BADGES).length}.`) + (CREATORS.includes(c.user.id) ? CROWN : '') +
-    Object.entries(BADGES).map(([k, [i, t, h]]) => `<section class="card f-badge ${mine.includes(k) ? '' : 'locked'}"><b>${i}</b><span><strong>${t}</strong><small>${h}${mine.includes(k) ? ' · Earned ✓' : ''}</small></span></section>`).join('');
+  c.app.innerHTML = back + c.head('Fun', 'Badges', `You have ${mine.length} of ${Object.keys(BADGES).length}.`) + banner(c.user.id) +
+    Object.entries(BADGES).map(([k, [i, t, h]]) => `<section class="card f-badge ${mine.includes(k) ? '' : 'locked'}" data-badge="${k}" role="button" tabindex="0"><b>${i}</b><span><strong>${t}</strong><small>${h}${mine.includes(k) ? ' · Earned ✓' : ''}</small></span></section>`).join('');
 }
 
 /* ---------- photo contest ---------- */
@@ -187,10 +214,10 @@ async function after(ctx) {
   if (at === 'profile') {
     const who = !id || id === 'me' ? c.user.id : id, start = here(), mine = await badgeList(who);
     const card = c.app.querySelector('.profile-hero .city') || c.app.querySelector('.card');
-    if (here() === start && card && CREATORS.includes(who) && !c.app.querySelector('.f-creator'))
-      card.insertAdjacentHTML('afterend', CROWN);
+    if (here() === start && card && banner(who) && !c.app.querySelector('.f-creator'))
+      card.insertAdjacentHTML('afterend', banner(who));
     if (here() === start && mine.length && card && !document.getElementById('f-badges'))
-      (c.app.querySelector('.f-creator') || card).insertAdjacentHTML('afterend', `<div id="f-badges">${mine.map(k => BADGES[k] ? `<span title="${BADGES[k][2]}">${BADGES[k][0]} ${BADGES[k][1]}</span>` : '').join('')}</div>`);
+      (c.app.querySelector('.f-creator') || card).insertAdjacentHTML('afterend', `<div id="f-badges">${mine.map(k => BADGES[k] ? `<button type="button" data-badge="${k}">${BADGES[k][0]} ${BADGES[k][1]}</button>` : '').join('')}</div>`);
   }
 }
 
@@ -253,6 +280,7 @@ document.addEventListener('submit', async ev => {
   await c.render();
 });
 
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('div[data-badge], section[data-badge]')) e.target.click(); });
 Object.assign(window.fccRoutes, Object.fromEntries(Object.entries({ fun, badges, contest, trivia, down, map, wheel }).map(([k, fn]) => [k, ctx => { c = ctx; return fn(); }])));
 const before = window.fccAfter;
 window.fccAfter = async ctx => { await before?.(ctx); await after(ctx); };

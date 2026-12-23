@@ -227,7 +227,7 @@ html body .c-match{display:flex;gap:12px;align-items:center;text-decoration:none
 #c-dchat{display:flex;gap:8px}html body #c-dchat input{flex:1;min-width:0;border:1.5px solid #9cc7cd;border-radius:999px;padding:10px 14px;font:16px 'DM Sans',sans-serif;background:#fff;color:#123}
 .f-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}html body .f-tiles a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;margin:0}.f-tiles b{font-size:30px}
 .f-badge{display:flex;gap:12px;align-items:center}.f-badge b{font-size:30px}.f-badge small{display:block}.f-badge.locked{opacity:.5}
-#f-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#f-badges span{background:#fff;color:#006778;border:1.5px solid #d7a22a;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
+#f-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}html body #f-badges button{font-family:'DM Sans',sans-serif;cursor:pointer;background:#fff;color:#006778;border:1.5px solid #d7a22a;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px}
 .f-q{border:0;padding:0;margin:14px 0}.f-q legend{font-weight:800;margin-bottom:6px}.f-q label{display:block;margin:6px 0;padding:9px 12px;border:1.5px solid #9cc7cd;border-radius:14px}
 .f-q label.right{background:#2e9e6333;border-color:#2e9e63}.f-q label.wrong{background:#c0484833;border-color:#c04848}
 .f-rank{display:flex;justify-content:space-between;gap:10px;margin:8px 0}
@@ -360,3 +360,5 @@ html body :is(.e-gallery,.e-comment) button{background:none;border:0;color:#8a5a
 .dm-face.avi{width:42px;height:42px;font-size:16px}.comment .dm-face.avi{width:32px;height:32px;font-size:13px}
 html body .who-link{display:flex;align-items:center;gap:10px;text-decoration:none}
 .follower-list .person,.sheet .person{margin:10px 0}.follower-list .person button{margin-left:auto}
+[data-badge],.profile-hero :is(.admin-tag,.verified-badge){cursor:pointer}
+.sheet .f-about{text-align:center}.f-about>b x-i{width:52px;height:52px;margin:0;color:#b8861b}.f-about h3{margin:8px 0}
