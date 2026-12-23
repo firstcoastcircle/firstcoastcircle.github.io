@@ -145,3 +145,8 @@ html body [data-act="repost"].on{background:#006778!important;border-color:#0067
 @keyframes ring{from{scale:.2;opacity:1}to{scale:1.6;opacity:0}}
 @keyframes spin-up{0%{rotate:0deg;opacity:0;scale:.5}30%{opacity:1;scale:1.1}100%{rotate:360deg;opacity:0;scale:1}}
 html body .post-actions .mini{font-size:12.5px;color:#5f7478}
+html body .profile-tabs a.current{background:#101820!important;color:#f2c14e!important}
+.likes-privacy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:700;color:#006778}
+.likes-privacy span{flex-basis:100%}
+html body .likes-privacy button{padding:8px 15px;border-radius:99px;border:1.5px solid #9cc7cd;background:#fff;color:#006778;font-weight:700}
+html body .likes-privacy button[aria-pressed="true"]{background:#006778;border-color:#006778;color:#fff}
