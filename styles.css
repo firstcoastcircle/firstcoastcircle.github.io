@@ -166,3 +166,6 @@ html body button.count-link{border:0;background:none;padding:6px 0;text-decorati
 .sheet{position:fixed;inset:0;z-index:90;background:#050a12aa;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(84px + env(safe-area-inset-bottom))}
 .sheet .card{width:min(100%,480px);max-height:60vh;overflow:auto;margin:0}
 .person{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.city{font-size:12px;font-weight:600;color:#5f7478}
+.profile-hero .city{font-size:13.5px;margin:2px 0 8px}
+html body .profile-hero select[data-city]{border:1.5px solid #9cc7cd;border-radius:99px;padding:5px 10px;background:#fff;color:#006778;font:700 13px 'DM Sans',sans-serif}

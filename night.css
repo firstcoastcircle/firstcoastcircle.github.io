@@ -45,3 +45,4 @@ html.morning body :is(.card,.thread){background:#fffdf8e8!important}
 html.night body #fcc-downtown,html.morning body #fcc-downtown{background:transparent!important}
 html.night body .comment-actions button{color:#6fd3df!important}html.night body .comment-actions button[aria-pressed="true"]{color:#f2c14e!important}
 html.night body button.count-link{color:#a9bdd0!important}
+html.night body .city{color:#a9bdd0!important}
