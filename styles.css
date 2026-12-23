@@ -175,3 +175,11 @@ html body #bio-form textarea{width:100%;border:1.5px solid #9cc7cd;border-radius
 .extras{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 html body .extras :is(select,input){flex:1 1 150px;min-width:0;border:1.5px solid #9cc7cd;border-radius:99px;padding:9px 12px;background:#fff;color:#006778;font:600 13px 'DM Sans',sans-serif}
 .post-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 0;font-size:13px;font-weight:700;color:#006778}
+.vibe{font-size:13.5px;font-weight:700;color:#006778;margin:3px 0}
+html body #bio-form :is(select,input){display:block;width:100%;border:1.5px solid #9cc7cd;border-radius:99px;padding:9px 12px;margin-bottom:8px;background:#fff;color:#006778;font:600 13px 'DM Sans',sans-serif}
+html body :is(.mention,.weblink){font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.note{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+html body .note.unread{border-left:5px solid #d7a22a}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+html body .socials a{border:1.5px solid #9cc7cd;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none;color:#006778}
+.social-edit{margin-bottom:8px}.social-edit summary{font-weight:700;margin-bottom:8px;cursor:pointer}
