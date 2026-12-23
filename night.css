@@ -51,3 +51,4 @@ html.night body .vibe{color:#6fd3df!important}html.night body a.note{color:#e6ee
 html.night body :is(.new-post,.people-find) summary{color:#6fd3df!important}
 html.night body .dm-list .bubble:not(.mine){background:#1a2c45!important;color:#e6eef5!important}
 html.night body .safety button{color:#e3a8a8!important}
+html.night body :is(#f-badges span){background:#16233a!important;color:#f2c14e!important}
