@@ -133,16 +133,125 @@ async function pollCard() {
   }).join('')}<p class="mini">${total} vote${total === 1 ? '' : 's'}</p></section>`;
 }
 
-async function datingPhotos() {
-  const prof = await c.db.from('dating_profiles').select('photo_urls').eq('user_id', c.user.id).maybeSingle();
-  if (!prof.data) return;
-  const paths = (prof.data.photo_urls || []).filter(p => p.startsWith(c.user.id + '/'));
-  const signed = paths.length ? (await c.db.storage.from('fcc-dating').createSignedUrls(paths, 600)).data || [] : [];
-  if (location.hash !== '#dating' || document.getElementById('c-dating')) return;
-  c.app.insertAdjacentHTML('beforeend', `<section class="card" id="c-dating"><h3>Your dating photos</h3><p class="mini">Stored privately, for members opted in to Dating. Up to 4.</p><div class="c-grid">${
-    signed.map((s, i) => `<figure><img src="${E(s.signedUrl)}" alt="Dating photo ${i + 1}"><button type="button" class="smallbtn" data-cphoto="${E(paths[i])}">Remove</button></figure>`).join('')
-  }</div>${paths.length < 4 ? '<label class="smallbtn c-upload">＋ Add photo<input type="file" accept="image/jpeg,image/png,image/webp" data-cdating hidden></label>' : ''}<p class="mini" role="status"></p></section>`);
+const GENDERS = ['Woman', 'Man', 'Non-binary'];
+const signedUrls = async paths => paths.length ? ((await c.db.storage.from('fcc-dating').createSignedUrls(paths, 900)).data || []).map(s => s.signedUrl) : [];
+const myDating = async () => (await c.db.from('dating_profiles').select('*').eq('user_id', c.user.id).maybeSingle()).data;
+const here = () => location.hash;
+const gallery = urls => urls.length ? `<div class="c-shots">${urls.map(u => `<img src="${E(u)}" alt="Dating photo">`).join('')}</div>` : '<div class="c-nophoto">No photo yet</div>';
+const safety = id => `<div class="safety"><button type="button" data-block="${id}">🚫 Block</button><button type="button" data-report="profile" data-id="${id}">⚑ Report</button></div>`;
+
+async function dating(sub) {
+  if (need('Dating', 'use Dating')) return;
+  const at = here(), me = await myDating();
+  if (here() !== at) return;
+  const tab = me?.dating_opted_in ? (sub || 'browse') : 'me';
+  const top = c.head('Dating', 'Dating', 'Optional, and only for adults 18+.') + (me?.dating_opted_in
+    ? `<div class="c-chips">${[['browse', '#dating', 'Browse'], ['matches', '#dating/matches', 'Matches'], ['me', '#dating/me', 'My profile']].map(([k, h, l]) => `<a href="${h}" class="${tab === k || (tab === 'chat' && k === 'matches') ? 'on' : ''}">${l}</a>`).join('')}</div>` : '');
+  if (tab === 'me') return datingProfile(me, top, at);
+  if (tab === 'matches') return datingMatches(top, at);
+  if (tab === 'chat') return datingChat(at.split('/')[2], top, at);
+  return datingBrowse(top, at);
 }
+
+async function datingProfile(me, top, at) {
+  const paths = (me?.photo_urls || []).filter(p => p.startsWith(c.user.id + '/')), urls = await signedUrls(paths);
+  if (here() !== at) return;
+  const see = me?.who_to_see || [];
+  c.app.innerHTML = top + `<form class="card" id="c-dform"><h3>${me ? 'Your dating profile' : 'Join Dating'}</h3><p class="mini">Members who join Dating will see your username, age, gender, bio and dating photos.</p>
+    ${field('Age', `<input name="age" type="number" min="18" max="120" required value="${E(me?.age || '')}">`)}
+    ${field('I am a', `<select name="gender" required><option value="">Choose…</option>${GENDERS.map(g => `<option ${me?.gender === g ? 'selected' : ''}>${g}</option>`).join('')}</select>`)}
+    <fieldset class="c-checks"><legend>Show me (leave empty for everyone)</legend>${GENDERS.map(g => `<label><input type="checkbox" name="see" value="${g}" ${see.includes(g) ? 'checked' : ''}> ${g}</label>`).join('')}</fieldset>
+    ${field('About me', `<textarea name="bio" required maxlength="300" rows="4">${E(me?.bio || '')}</textarea>`)}
+    <label class="c-checks"><input type="checkbox" required ${me ? 'checked' : ''}> I am 18 or older</label>
+    <button class="primary">${me ? 'Save' : 'Join Dating'}</button><p role="status"></p></form>` +
+    (me ? `<section class="card" id="c-dating"><h3>Your dating photos</h3><p class="mini">Stored privately, for members who joined Dating. Up to 4.</p><div class="c-grid">${urls.map((u, i) => `<figure><img src="${E(u)}" alt="Dating photo ${i + 1}"><button type="button" class="smallbtn" data-cphoto="${E(paths[i])}">Remove</button></figure>`).join('')}</div>${paths.length < 4 ? '<label class="smallbtn c-upload">＋ Add photo<input type="file" accept="image/jpeg,image/png,image/webp" data-cdating hidden></label>' : ''}<p class="mini" role="status"></p></section>
+    <p class="c-center"><button type="button" class="smallbtn" data-cleave>Leave Dating</button></p>` : '');
+}
+
+async function datingBrowse(top, at) {
+  const q = await c.db.rpc('dating_candidates'), p = q.data?.[0];
+  const urls = p ? await signedUrls(p.photo_urls || []) : [];
+  if (here() !== at) return;
+  c.app.innerHTML = top + (p ? `<article class="card c-date">${gallery(urls)}<h3><a href="#profile/${p.user_id}">@${E(p.username)}</a>, ${E(p.age)}</h3><p><span class="c-tag">${E(p.gender)}</span></p><p class="c-text">${E(p.bio)}</p>
+    <div class="c-choose"><button type="button" data-dpass="${p.user_id}">✕ Pass</button><button type="button" class="yes" data-dlike="${p.user_id}">♥ Like</button></div>${safety(p.user_id)}</article>`
+    : empty(q.error ? 'Could not load profiles.' : 'No one new right now. Check back soon.'));
+}
+
+async function datingMatches(top, at) {
+  const q = await c.db.rpc('dating_matches_for_me'), list = q.data || [], n = await names(list.map(x => x.user_id));
+  const faces = await Promise.all(list.map(x => signedUrls((x.photo_urls || []).slice(0, 1))));
+  if (here() !== at) return;
+  c.app.innerHTML = top + (list.map((x, i) => `<a class="card c-match" href="#dating/chat/${x.user_id}">${faces[i][0] ? `<img src="${E(faces[i][0])}" alt="">` : '<span class="c-face">♥</span>'}<span><b>@${E(n[x.user_id] || 'member')}</b>, ${E(x.age)}<br><small>Tap to chat</small></span></a>`).join('') || empty('No matches yet. When you both like each other, they show up here.'));
+}
+
+const bubbles = list => list.map(m => `<div class="bubble${m.sender_id === c.user.id ? ' mine' : ''}"><span>${c.rich(m.body)}</span></div>`).join('') || '<p class="mini">Say hello 👋</p>';
+
+async function datingChat(other, top, at) {
+  const [lo, hi] = [c.user.id, other].sort();
+  const t = await c.db.from('dating_threads').select('id').eq('user_low', lo).eq('user_high', hi).maybeSingle();
+  const m = await c.db.from('dating_matches').select('user_low').eq('user_low', lo).eq('user_high', hi).maybeSingle();
+  if (!t.data || !m.data) { if (here() === at) c.app.innerHTML = top + empty('This match is no longer available.'); return; }
+  const load = async () => (await c.db.from('dating_messages').select('*').eq('thread_id', t.data.id).order('created_at', { ascending: true }).limit(200)).data || [];
+  const n = await names([other]), first = await load();
+  if (here() !== at) return;
+  c.app.innerHTML = top + `<section class="card"><h3><a href="#profile/${other}">@${E(n[other] || 'member')}</a></h3>${safety(other)}<button type="button" class="smallbtn" data-cunmatch="${other}">Unmatch</button>
+    <div class="dm-list" id="c-dlist">${bubbles(first)}</div><form id="c-dchat" data-thread="${t.data.id}"><input name="body" required maxlength="1000" placeholder="Message…" autocomplete="off"><button class="primary">Send</button></form><p class="mini">Site admins can review dating messages.</p><p class="mini" role="status"></p></section>`;
+  let seen = first.length;
+  clearInterval(window.fccDatingTimer);
+  window.fccDatingTimer = setInterval(async () => {
+    const box = document.getElementById('c-dlist');
+    if (here() !== at || !box) return clearInterval(window.fccDatingTimer);
+    const list = await load();
+    if (list.length !== seen && box.isConnected) { seen = list.length; box.innerHTML = bubbles(list); box.scrollTop = box.scrollHeight; }
+  }, 4000);
+  const box = document.getElementById('c-dlist'); box.scrollTop = box.scrollHeight;
+}
+
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('[data-dlike],[data-dpass],[data-cunmatch],[data-cleave]');
+  if (!t || !c?.user) return;
+  const d = t.dataset;
+  if (d.cunmatch && !confirm('Unmatch? You won’t be able to message each other in Dating.')) return;
+  let r;
+  t.disabled = true;
+  if (d.dlike) r = await c.db.rpc('dating_like', { p_target: d.dlike });
+  else if (d.dpass) r = await c.db.rpc('dating_pass', { p_target: d.dpass });
+  else if (d.cunmatch) r = await c.db.rpc('dating_pass', { p_target: d.cunmatch });
+  else {
+    if (!confirm('Leave Dating? Your dating profile, photos and matches will be removed.')) { t.disabled = false; return; }
+    const me = await myDating();
+    if (me?.photo_urls?.length) await c.db.storage.from('fcc-dating').remove(me.photo_urls);
+    r = await c.db.rpc('leave_dating');
+  }
+  if (r.error) { t.disabled = false; alert('That didn’t work. Please try again.'); return; }
+  if (d.dlike && r.data === true) alert('It’s a match! 💛 Find them under Matches.');
+  if (d.cunmatch) { location.hash = '#dating/matches'; return; }
+  await c.render();
+});
+
+document.addEventListener('submit', async ev => {
+  const form = ev.target.closest('#c-dform,#c-dchat');
+  if (!form || !c?.user) return;
+  ev.preventDefault();
+  const f = new FormData(form), btn = form.querySelector('button.primary'), note = form.parentElement.querySelector('#c-dchat ~ [role="status"]') || form.querySelector('[role="status"]');
+  btn.disabled = true;
+  if (form.id === 'c-dchat') {
+    const body = String(f.get('body')).trim();
+    if (!body) { btn.disabled = false; return; }
+    const r = await c.db.from('dating_messages').insert({ thread_id: form.dataset.thread, sender_id: c.user.id, body });
+    btn.disabled = false;
+    if (r.error) { note.textContent = 'Could not send.'; return; }
+    await c.render();
+    return;
+  }
+  const row = { age: Number(f.get('age')), gender: f.get('gender'), bio: String(f.get('bio')).trim(), who_to_see: f.getAll('see'), dating_opted_in: true, active: true };
+  if (!(row.age >= 18) || !row.gender || !row.bio) { btn.disabled = false; note.textContent = 'Age (18+), gender and about me are required.'; return; }
+  const existing = await myDating();
+  const r = existing ? await c.db.from('dating_profiles').update(row).eq('user_id', c.user.id) : await c.db.from('dating_profiles').insert({ user_id: c.user.id, ...row });
+  if (r.error) { btn.disabled = false; note.textContent = 'Could not save. Please try again.'; return; }
+  if (!existing) location.hash = '#dating';
+  await c.render();
+});
 
 async function after(ctx) {
   c = ctx;
@@ -158,7 +267,6 @@ async function after(ctx) {
     if ((location.hash.slice(1) || 'feed') !== 'feed' || document.getElementById('c-hub')) return;
     c.app.insertAdjacentHTML('afterbegin', `<div id="c-hub"><nav class="c-chips" aria-label="Community"><a href="#market">🛍️ Market</a><a href="#businesses">⭐ Businesses</a><a href="#invite">📨 Invite</a><a href="#rules">📜 Rules</a></nav>${poll}</div>`);
   }
-  if (at === 'dating') await datingPhotos();
   if (at === 'admin' && !sub && isAdmin()) {
     const [b, e] = await Promise.all(['businesses', 'event_submissions'].map(t => c.db.from(t).select('id').eq('status', 'pending')));
     const waiting = (b.data?.length || 0) + (e.data?.length || 0);
@@ -241,6 +349,7 @@ document.addEventListener('submit', async ev => {
 });
 
 window.fccRoutes = {
+  dating: (ctx, sub) => { c = ctx; return dating(sub); },
   rules: ctx => { c = ctx; rules(); },
   invite: ctx => { c = ctx; invite(); },
   market: (ctx, sub) => { c = ctx; return market(sub); },
