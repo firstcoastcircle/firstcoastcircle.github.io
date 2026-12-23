@@ -95,3 +95,15 @@ html body .top .auth-actions a{color:#f2c14e!important}
 @keyframes site-in{from{transform:translateY(12px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html body .page-head,html body .page-head::after,html body .card{animation:none!important}}
 html body .gate a{color:#006778!important;font-weight:700}
+
+.home-scene{overflow:hidden;margin-bottom:12px;padding-top:8px;border-radius:22px;background:linear-gradient(120deg,#004f5c,#00839c);border-bottom:4px solid #d7a22a}
+.home-scene .join-scene{width:100%;margin:0}
+.confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:confetti-fall linear both}
+@keyframes confetti-fall{to{transform:translateY(105vh) rotate(720deg)}}
+.event-open{display:block;text-decoration:none}
+html body .event-open .event-art{min-height:90px;padding:18px;display:flex;align-items:flex-end;font-weight:800}
+html body .event-body h3 a{text-decoration:none}
+html body a.event-link{display:inline-block;padding:12px 18px;border-radius:12px;background:#006778;color:#fff!important;text-decoration:none;font-weight:700}
+.event-choices{display:flex;flex-wrap:wrap;gap:8px}
+html body .smallbtn{border-radius:999px;border:1.5px solid #9cc7cd;padding:7px 13px}
