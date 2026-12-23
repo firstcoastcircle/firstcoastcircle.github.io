@@ -122,3 +122,10 @@ html.night .b-dots .on i{background:#fff}
 .a-confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall var(--t) var(--d) ease-in forwards}
 @keyframes fall{to{transform:translate(20px,105vh) rotate(var(--r))}}
 @media(prefers-reduced-motion:reduce){.g-hand .g-card,.g-card.slap,.mc-hit.can{animation:none}}
+
+/* contact line at the bottom of pages */
+.site-foot{text-align:center;font-size:12px;line-height:1.9;padding:0 16px 12px;opacity:.8}
+.site-foot a{color:inherit;font-weight:700;white-space:nowrap}
+main#app{padding-bottom:16px}
+body:has(.dm-chat,.h-chat) .site-foot{display:none}
+body:has(.dm-chat,.h-chat) main#app{padding-bottom:0}
