@@ -67,3 +67,7 @@ html.night body .song-play:not(.on){background:#16233a!important;color:#f2c14e!i
 html.night body .profile-tabs{background:#16233a!important;border-color:#2c4468!important}
 html.night body .profile-tabs a{color:#9fb3c8!important}
 html.night body .profile-tabs a.current{color:#fff!important}
+html.night body .m-menu>nav{background:#0b1220;color:#e6eef5}
+html.night body .m-menu a{background:#16233a;color:#e6eef5!important}
+html.night body .m-menu a x-i{color:#6fd3df}
+html.night body .m-menu header button,html.night body .m-menu .m-wide{background:#16233a!important;color:#e6eef5!important}

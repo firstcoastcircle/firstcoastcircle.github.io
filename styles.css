@@ -405,3 +405,21 @@ html body .profile-tabs a,html body .profile-tabs a.current{flex:1;text-align:ce
 html body .profile-tabs a.current{color:#101820!important;font-weight:800}
 .profile-tabs a.current::after{content:'';position:absolute;left:50%;bottom:0;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:#d7a22a}
 .tab-note{display:flex;align-items:center;gap:6px;margin:6px 4px;font-size:12px;font-weight:700;color:#6b7b80}.tab-note x-i{margin:0;width:14px;height:14px}
+/* logo menu and floating bottom bar */
+.top .brand{position:relative;cursor:pointer}
+.top .brand.m-new::after{content:'';position:absolute;top:2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#d7a22a;border:2px solid #101820}
+html body .tabs{left:12px;right:12px;width:auto;max-width:520px;margin:0 auto;transform:none;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid #2b3a47;border-radius:30px;padding:8px 6px;box-shadow:0 10px 30px #0006;transition:transform .28s ease,opacity .28s ease}
+html body.nav-hide .tabs{transform:translateY(160%);opacity:0;pointer-events:none}
+html body .tabs a.active{transform:none}
+html body .tabs :is([data-tab="groups"],[data-tab="dating"],[data-tab="admin"]){display:none!important}
+.m-menu{position:fixed;inset:0;z-index:95;background:#050a1299}
+.m-menu>nav{position:absolute;top:0;bottom:0;left:0;width:min(86vw,380px);overflow-y:auto;background:#f4f7f8;color:#101820;padding:14px 14px calc(24px + env(safe-area-inset-bottom));animation:m-in .22s ease}
+@keyframes m-in{from{transform:translateX(-100%)}}
+.m-menu header{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+html body .m-menu header button{border:0;background:#e2eaec;color:#101820;border-radius:50%;width:36px;height:36px;font-size:16px}
+.m-menu h4{margin:16px 2px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6b7b80}
+.m-menu nav>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .m-menu a{display:flex;flex-direction:column;gap:6px;position:relative;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:#101820!important;font-weight:700;font-size:13px;box-shadow:0 1px 4px #0f252c14}
+.m-menu a x-i{margin:0;width:24px;height:24px;color:#006778}.m-menu a b{position:absolute;top:10px;right:10px;background:#d7a22a;border-radius:99px;min-width:20px;padding:0 6px;text-align:center;font-size:11px;line-height:20px}
+html body .m-menu .m-wide{width:100%;margin-top:18px;border:0;border-radius:14px;background:#e2eaec;color:#101820;padding:13px;font:700 14px 'DM Sans',sans-serif}
+#h-send{bottom:calc(92px + env(safe-area-inset-bottom))}

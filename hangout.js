@@ -122,6 +122,6 @@ const after = window.fccAfter;
 window.fccAfter = async ctx => {
   await after?.(ctx);
   const nav = document.getElementById('c-hub');
-  if (nav && !nav.querySelector('[href="#chat"]')) nav.insertAdjacentHTML('afterbegin', `<a href="#chat">${icon('chat')}Chat room</a>`);
+  if (nav && !nav.querySelector('[href="#chat"]')) nav.querySelector('.c-chips')?.insertAdjacentHTML('afterbegin', `<a href="#chat">${icon('chat')}Chat room</a>`);
 };
 })();

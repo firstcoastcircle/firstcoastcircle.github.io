@@ -206,7 +206,7 @@ async function after(ctx) {
   if (!c.user) return;
   if (at === 'feed' && !document.getElementById('f-stories')) {
     const nav = document.querySelector('#c-hub .c-chips');
-    if (nav && !nav.querySelector('[href="#fun"]')) nav.insertAdjacentHTML('afterbegin', '<a href="#fun"><x-i n=grid></x-i>Fun</a>');
+    if (nav && !nav.querySelector('[href="#fun"]')) (nav.querySelector('.c-chips') || nav).insertAdjacentHTML('afterbegin', '<a href="#fun"><x-i n=grid></x-i>Fun</a>');
     const strip = await storyStrip();
     if ((here().slice(1) || 'feed') === 'feed' && !document.getElementById('f-stories')) c.app.insertAdjacentHTML('afterbegin', strip);
     cleanStories();
