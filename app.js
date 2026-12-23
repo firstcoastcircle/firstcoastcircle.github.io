@@ -149,7 +149,7 @@ app.innerHTML=`<section class="join">
 <form id="authform">${signup?field('Pick a username','name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="beachwalker904"','3–24 letters, numbers or _ (no spaces). Others will see this.'):''}
 ${field('Email','name="email" type="email" required autocomplete="email" autocapitalize="none" placeholder="you@example.com"',signup?'Private. Only used to sign in.':'')}
 ${field('Password',`name="password" type="password" required minlength="8" autocomplete="${signup?'new-password':'current-password'}" placeholder="${signup?'At least 8 characters':'Your password'}"`,'','<button type="button" class="join-eye">Show</button>')}
-<button type="submit" class="primary">${signup?'Join the circle →':'Log in →'}</button><p id="authmsg" role="status"></p></form>${signup?'':'<p class="forgot"><a href="#forgot">Forgot password?</a></p>'}</div></section>`;
+<button type="submit" class="primary">${signup?'Join the circle →':'Log in →'}</button><p id="authmsg" role="status"></p></form></div></section>`;
 const form=document.querySelector('#authform'),eye=form.querySelector('.join-eye');
 eye.onclick=()=>{const i=form.elements.password,show=i.type==='password';i.type=show?'text':'password';eye.textContent=show?'Hide':'Show'};
 form.onsubmit=async e=>{e.preventDefault();const f=new FormData(form),email=String(f.get('email')).trim(),password=f.get('password'),msg=form.querySelector('#authmsg'),send=form.querySelector('[type="submit"]');msg.textContent='Working…';send.disabled=true;
