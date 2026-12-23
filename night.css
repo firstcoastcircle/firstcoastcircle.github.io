@@ -43,3 +43,4 @@ html.morning .morning-sky{display:block;position:fixed;inset:0;z-index:-1;overfl
 html.morning body .top{background:#101820!important}
 html.morning body :is(.card,.thread){background:#fffdf8e8!important}
 html.night body #fcc-downtown,html.morning body #fcc-downtown{background:transparent!important}
+html.night body .comment-actions button{color:#6fd3df!important}html.night body .comment-actions button[aria-pressed="true"]{color:#f2c14e!important}

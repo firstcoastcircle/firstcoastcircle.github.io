@@ -150,3 +150,9 @@ html body .profile-tabs a.current{background:#101820!important;color:#f2c14e!imp
 .likes-privacy span{flex-basis:100%}
 html body .likes-privacy button{padding:8px 15px;border-radius:99px;border:1.5px solid #9cc7cd;background:#fff;color:#006778;font-weight:700}
 html body .likes-privacy button[aria-pressed="true"]{background:#006778;border-color:#006778;color:#fff}
+.comment{margin:9px 0 0}.comment p{margin:0;font-size:13.5px;overflow-wrap:anywhere}
+.replies{margin-left:14px;padding-left:10px;border-left:2px solid #d7a22a66}
+.comment-actions{display:flex;gap:14px;margin-top:3px}
+html body .comment-actions button{border:0;background:none;padding:3px 0;font-size:12px;font-weight:700;color:#006778}
+html body .comment-actions button[aria-pressed="true"]{color:#b7791f}
+.comment .comment-box{margin-top:6px}
