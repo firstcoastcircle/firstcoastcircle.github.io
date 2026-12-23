@@ -460,3 +460,15 @@ html body .profile-hero h2,html body .page-head h1{font-weight:700;letter-spacin
 /* long song names wrap onto more lines instead of being cut off */
 html body .song-play{border-radius:18px;text-align:left;max-width:100%}
 html body .song-play .a-song{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
+/* city circles */
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+html body .v-grid a{display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;border-radius:18px;padding:12px;color:#fff!important;text-decoration:none}
+.v-grid b{font-size:17px;line-height:1.2}.v-grid small,.v-hero small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.9}.v-grid i{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700}.v-grid i x-i{margin:0;width:13px;height:13px}
+.v-hero{border-radius:20px;color:#fff;padding:54px 18px 16px;margin-bottom:12px}html body .v-hero h1{color:#fff;margin:4px 0 0;font-size:30px}
+.v-by{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.v-by .dm-face.avi,.v-reply .dm-face.avi{width:30px;height:30px;font-size:12px}
+.v-reply{border-left:2px solid #d7a22a;padding-left:10px;margin:12px 0}.v-reply p{margin:4px 0}.v-reply>.who-link,.v-reply>a{display:inline-flex}
+.v-spot{display:flex;align-items:center;gap:8px;margin:8px 0}.v-spot x-i{margin:0;width:18px;height:18px;color:#006778}
+.v-answer,#v-host,#v-vote{display:flex;gap:8px;margin-top:10px}
+html body :is(.v-answer input,#v-host input,#v-vote input,#v-post input,#v-post textarea,#v-post select){flex:1;min-width:0;width:100%;box-sizing:border-box;border:1.5px solid #9cc7cd;border-radius:14px;padding:10px 12px;font:500 16px 'DM Sans',sans-serif;background:#fff;color:#123}
+#v-post{display:flex;flex-direction:column;gap:8px}
+.v-votes{list-style:none;margin:12px 0 0;padding:0}.v-votes li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e6eef0}
