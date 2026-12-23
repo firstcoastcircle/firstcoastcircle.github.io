@@ -1,0 +1,45 @@
+.night-sky{display:none}
+.night-toggle{position:fixed;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:20;padding:8px 13px;border-radius:99px;border:1.5px solid #d7a22a;background:#101820;color:#f2c14e;font-weight:700;box-shadow:0 4px 14px #0006}
+.night-toggle[hidden]{display:none}
+html.night{background:linear-gradient(#050a18,#0b1a2e 55%,#06303a) fixed #070d1a;color-scheme:dark}
+html.night body{background:transparent!important;color:#e6eef5!important}
+html.night body .ambient{display:none}
+html.night .night-sky{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.night-sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #cfe8ff;animation:twinkle ease-in-out infinite}
+.night-sky .moon{position:absolute;right:8%;top:90px;width:46px;height:46px;border-radius:50%;box-shadow:-12px 8px 0 0 #f6dc8a;rotate:-10deg;filter:drop-shadow(0 0 10px #f2c14e88)}
+.night-sky s{position:absolute;top:14%;left:-120px;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:18deg;opacity:0;animation:shoot 9s linear infinite}
+.night-sky s+s{top:44%;animation-delay:4.5s;animation-duration:13s}
+@keyframes twinkle{0%,100%{opacity:.2;scale:.7}50%{opacity:1;scale:1.15}}
+@keyframes shoot{0%{translate:0 0;opacity:0}2%{opacity:1}14%{translate:130vw 42vw;opacity:0}100%{translate:130vw 42vw;opacity:0}}
+html.night body .top{background:#0b1220ee!important}
+html.night body :is(.card,.thread,.join-card,.gate,details.card,form.card){background:#121f33e8!important;border-color:#28415c!important;color:#e6eef5!important}
+html.night body :is(h1,h2,h3,h4,label,summary,strong,.post-text,.event-meta){color:#f3f7fa!important}
+html.night body .join-hero :is(h1,h2,p),html.night body .page-head h1{color:#f2c14e!important}
+html.night body :is(.sub,.mini,.hint,.time,.handle,p,.likes-privacy){color:#a9bdd0!important}
+html.night body .likes-privacy span,html.night body .eyebrow,html.night body a:not(.tabs a):not(.primary):not(.event-link){color:#6fd3df!important}
+html.night body .profile-stats b{color:#f3f7fa!important}
+html.night body :is(input:not([type=file]),textarea,select){background:#0b1525!important;border-color:#2f4a68!important;color:#f3f7fa!important}
+html.night body :is(input,textarea)::placeholder{color:#7f95ab!important}
+html.night body :is(.smallbtn,.outline,.action:not(.on),.likes-privacy button[aria-pressed="false"],.profile-tabs a:not(.current),.event-choices button:not(.on):not([aria-pressed="true"])){background:#1a2c45!important;border-color:#35557a!important;color:#bfeaf0!important}
+html.night body :is(.tag,.group-icon,.guide-tag){background:#1a2c45!important;color:#f2c14e!important}
+.morning-sky{display:none}
+html.morning{background:linear-gradient(#8ec5e8,#ffc9b0 42%,#ffd98a 68%,#f79a6b) fixed #ffd3a8}
+html.morning body{background:transparent!important}
+html.morning body .ambient{display:none}
+html.morning .morning-sky{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.morning-sky .sun{position:absolute;left:50%;bottom:9%;translate:-50% 0;width:170px;height:170px;border-radius:50%;background:radial-gradient(#fff6c8,#ffd35a 60%,#ff9e4f);box-shadow:0 0 70px 30px #ffcf6a99;animation:rise 7s ease-out both,glow 5s ease-in-out 7s infinite}
+.morning-sky i{position:absolute;left:-160px;top:13%;width:130px;height:34px;border-radius:40px;background:#fff9;filter:blur(1px);animation:cloud 45s linear infinite}
+.morning-sky i::after{content:'';position:absolute;left:28px;top:-18px;width:58px;height:48px;border-radius:50%;background:#fff9}
+.morning-sky i:nth-of-type(2){top:36%;scale:.7;animation-duration:65s;animation-delay:-20s}
+.morning-sky i:nth-of-type(3){top:60%;scale:1.2;animation-duration:55s;animation-delay:-38s}
+.morning-sky s{position:absolute;left:-60px;top:22%;text-decoration:none;font-size:17px;color:#5c4a5e;animation:cloud 24s linear infinite}
+.morning-sky s+s{top:27%;animation-delay:-3s;animation-duration:27s;font-size:13px}
+.morning-sky span{position:absolute;left:-10%;width:120%;bottom:0;height:11%;background:#00677899;border-radius:50% 50% 0 0/22px 22px 0 0;animation:swell 6s ease-in-out infinite}
+.morning-sky span+span{height:8%;background:#006778cc;animation-delay:-3s}
+@keyframes rise{from{translate:-50% 140px}to{translate:-50% 0}}
+@keyframes glow{50%{box-shadow:0 0 100px 48px #ffcf6a88}}
+@keyframes cloud{to{translate:130vw 0}}
+@keyframes swell{50%{translate:4% 4px}}
+html.morning body .top{background:#101820!important}
+html.morning body :is(.card,.thread){background:#fffdf8e8!important}
+html.night body #fcc-downtown,html.morning body #fcc-downtown{background:transparent!important}
