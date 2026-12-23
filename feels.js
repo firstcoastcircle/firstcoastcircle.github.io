@@ -1,39 +1,38 @@
-/* Animated picture for each feeling */
+/* Quick picture burst when a feeling is tapped (like the like/repost animations) */
 (() => {
-  const n = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
-  const g = (cls, delay, body) => `<g class="${cls}" style="animation-delay:${delay}s">${body}</g>`;
-  const heart = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${fill}" d="M0 12C-22-2-20-22-8-22c5 0 8 4 8 7 0-3 3-7 8-7 12 0 14 20-8 34z"/>`;
-  const star = (x, y, s, fill = '#f3c04b') => `<path transform="translate(${x} ${y}) scale(${s})" fill="${fill}" d="M0-12L3-3 12 0 3 3 0 12-3 3-12 0-3-3z"/>`;
-  const wave = (y, c) => `<path fill="${c}" d="M-80 ${y}q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V240H-80z"/>`;
-  const burst = (x, y, c, d) => g('fx-pop', d, n(12, i => `<path stroke="${c}" stroke-width="5" stroke-linecap="round" d="M${x} ${y - 18}v-20" transform="rotate(${i * 30} ${x} ${y})"/>`));
-  const cols = ['#f3c04b', '#e8556d', '#3fc1cf', '#fff', '#9b7be8'];
-  const SCENES = {
-    happy: ['#5fc6d8', '#fde6a8', g('fx-spin', 0, n(12, i => `<path stroke="#f3a81f" stroke-width="7" stroke-linecap="round" d="M120 45v-22" transform="rotate(${i * 30} 120 105)"/>`)) + g('fx-beat', 0, '<circle cx="120" cy="105" r="46" fill="#ffc933"/><g fill="none" stroke="#7a4b00" stroke-width="5" stroke-linecap="round"><path d="M102 96q6-8 12 0M126 96q6-8 12 0M98 114q22 24 44 0"/></g>') + wave(196, '#006778')],
-    excited: ['#071c33', '#123f5c', burst(75, 80, '#f3c04b', 0) + burst(170, 65, '#e8556d', .45) + burst(130, 160, '#3fc1cf', .9)],
-    grateful: ['#f7b76b', '#fbe6c4', g('fx-grow', 0, '<path stroke="#2f7d4f" stroke-width="7" fill="none" d="M120 220V120"/><path fill="#2f7d4f" d="M120 180q-40 0-46-30 36-2 46 30zM120 165q40 0 46-30-36-2-46 30z"/>' + n(8, i => `<ellipse cx="120" cy="76" rx="15" ry="30" fill="#e8556d" transform="rotate(${i * 45} 120 105)"/>`) + '<circle cx="120" cy="105" r="20" fill="#ffc933"/>') + star(52, 70, 1.2, '#fff') + star(192, 52, 1, '#fff')],
-    relaxed: ['#f59e7a', '#fcd9a0', '<circle cx="150" cy="105" r="36" fill="#ffd45c"/>' + g('fx-sway', 0, '<path d="M55 190q10-55 2-100" stroke="#6b4a2b" stroke-width="10" fill="none"/><path fill="#1f6f4a" d="M57 92q-35-20-52 6 30-8 52-6zM57 92q30-30 60-8-34-4-60 8zM57 92q-10-40-42-40 28 14 42 40zM57 92q14-38 46-36-32 12-46 36z"/>') + g('fx-wave', 0, wave(166, '#2b9daa')) + g('fx-wave', -1, wave(188, '#006778'))],
-    loved: ['#7a1f4b', '#f08aa0', n(9, i => g('fx-float', i * .28, heart(28 + (i * 47) % 190, 215, .6 + (i % 3) * .25, i % 2 ? '#fff' : '#ff5c7a'))) + g('fx-beat', 0, heart(120, 118, 2.8, '#e0294f'))],
-    celebrating: ['#006778', '#0b8fa0', n(26, i => g('fx-fall', (i % 9) * .22, `<rect x="${(i * 53) % 230 + 4}" y="-14" width="8" height="14" rx="2" fill="${cols[i % 5]}"/>`)) + [[80, '#f3c04b', 0], [120, '#e8556d', .3], [162, '#fff', .6]].map(([x, c, d]) => g('fx-bob', d, `<path d="M${x} 130q-8 30 4 60" stroke="#fff" fill="none" stroke-width="2"/><ellipse cx="${x}" cy="98" rx="24" ry="31" fill="${c}"/>`)).join('')],
-    motivated: ['#0b1f4d', '#3b6fb6', n(9, i => g('fx-fall', i * .2, `<path d="M${18 + (i * 61) % 205} -30v26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`)) + g('fx-rise', 0, '<path fill="#ff9f1c" class="fx-flame" d="M106 160q14 55 28 0z"/><path fill="#e8556d" d="M97 130l-24 34 28-6zM143 130l24 34-28-6z"/><path fill="#fff" d="M120 40q34 36 24 118H96Q86 76 120 40z"/><circle cx="120" cy="100" r="13" fill="#3fc1cf" stroke="#006778" stroke-width="5"/>')],
-    thoughtful: ['#2a2356', '#6b5ca5', n(7, i => g('fx-twinkle', i * .3, star(25 + (i * 71) % 195, 25 + (i * 43) % 90, .8))) + g('fx-bob', 0, '<path fill="#fff" d="M72 138a30 30 0 0 1 4-60 38 38 0 0 1 68-14 32 32 0 0 1 40 36 28 28 0 0 1-18 48z"/>') + g('fx-pop', .1, '<circle cx="82" cy="164" r="12" fill="#fff"/>') + g('fx-pop', .4, '<circle cx="64" cy="190" r="7" fill="#fff"/>') + [96, 122, 148].map((x, i) => g('fx-twinkle', i * .3, `<circle cx="${x}" cy="105" r="8" fill="#6b5ca5"/>`)).join('')],
-    tired: ['#060d24', '#24376b', n(8, i => g('fx-twinkle', i * .25, star(20 + (i * 83) % 200, 22 + (i * 37) % 150, .6, '#fff'))) + g('fx-sway', 0, '<path fill="#f7d774" d="M112 62a66 66 0 1 0 62 98 56 56 0 0 1-62-98z"/><path d="M76 122q9 8 18 0" stroke="#7a5a12" stroke-width="4" fill="none" stroke-linecap="round"/>') + [[132, 100, 20], [154, 74, 27], [182, 46, 34]].map(([x, y, s], i) => g('fx-zzz', i * .5, `<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="#fff">Z</text>`)).join('')],
-    sad: ['#34485c', '#8aa0b3', n(16, i => g('fx-fall', (i % 8) * .2, `<path d="M${62 + (i * 37) % 118} 112l-4 14" stroke="#cfe8ff" stroke-width="4" stroke-linecap="round"/>`)) + g('fx-bob', 0, '<path fill="#e8eef4" d="M70 122a28 28 0 0 1 2-56 40 40 0 0 1 74-12 30 30 0 0 1 38 32 26 26 0 0 1-16 36z"/>') + wave(206, '#22384d')],
+  const svg = body => `<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+  const rays = (k, c, a, b) => Array.from({ length: k }, (_, i) => `<path stroke="${c}" stroke-width="4" stroke-linecap="round" d="M32 ${a}V${b}" transform="rotate(${i * 360 / k} 32 32)"/>`).join('');
+  const heart = c => `<path fill="${c}" d="M32 56C6 39 5 14 20 11c7-1 11 3 12 8 1-5 5-9 12-8 15 3 14 28-12 45z"/>`;
+  const spark = c => `<path fill="${c}" d="M32 4l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/>`;
+  const drop = c => `<path fill="${c}" d="M32 6c10 16 17 25 17 34a17 17 0 0 1-34 0c0-9 7-18 17-34z"/>`;
+  const bit = c => `<rect x="22" y="10" width="20" height="44" rx="5" fill="${c}"/>`;
+  const zed = `<path d="M14 14h36L14 50h36" fill="none" stroke="#6b7fd7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // feeling: [big picture, little pieces]
+  const ART = {
+    happy: [rays(10, '#f3a81f', 3, 11) + '<circle cx="32" cy="32" r="16" fill="#ffc933"/><path d="M25 29q3-4 6 0M33 29q3-4 6 0M24 36q8 9 16 0" fill="none" stroke="#7a4b00" stroke-width="3" stroke-linecap="round"/>', [spark('#f3a81f')]],
+    excited: [rays(12, '#e8556d', 4, 20) + rays(6, '#f3c04b', 22, 27), [spark('#f3c04b'), spark('#e8556d'), spark('#1fb3c4')]],
+    grateful: [Array.from({ length: 8 }, (_, i) => `<ellipse cx="32" cy="17" rx="8" ry="15" fill="#e8556d" transform="rotate(${i * 45} 32 32)"/>`).join('') + '<circle cx="32" cy="32" r="10" fill="#ffc933"/>', ['<ellipse cx="32" cy="32" rx="14" ry="26" fill="#e8556d"/>']],
+    relaxed: ['<path d="M22 60q8-18 3-34" stroke="#8a5a32" stroke-width="6" fill="none" stroke-linecap="round"/><path fill="#1f8a58" d="M25 27Q10 18 3 31q12-5 22-4zM25 27q12-14 30-4-17-2-30 4zM25 27Q19 6 4 9q13 6 21 18zM25 27q7-24 28-19-17 5-28 19z"/><path d="M6 60q7-6 13 0t13 0 13 0 13 0" stroke="#1fb3c4" stroke-width="5" fill="none" stroke-linecap="round"/>', [drop('#1fb3c4')]],
+    loved: [heart('#e0294f'), [heart('#ff5c7a'), heart('#f08aa0')]],
+    celebrating: ['<path fill="#d7a22a" d="M6 58L22 22l20 20z"/><path d="M14 40l10 10M19 30l15 15" stroke="#fff" stroke-width="3"/><path d="M34 26q2-14 16-18M40 32q10-8 20-4M28 18q-2-8 4-14" stroke="#006778" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="52" cy="20" r="4" fill="#e8556d"/><circle cx="56" cy="42" r="4" fill="#1fb3c4"/><circle cx="40" cy="8" r="4" fill="#9b7be8"/>', [bit('#f3c04b'), bit('#e8556d'), bit('#1fb3c4'), bit('#9b7be8')]],
+    motivated: ['<path fill="#ff9f1c" d="M25 46q7 26 14 0z"/><path fill="#e8556d" d="M21 34L9 50l15-3zM43 34l12 16-15-3z"/><path fill="#006778" d="M32 3q18 18 12 45H20Q14 21 32 3z"/><circle cx="32" cy="25" r="7" fill="#fff"/>', [spark('#ff9f1c')]],
+    thoughtful: ['<path fill="#8f7bd0" d="M17 40a12 12 0 0 1 1-24 16 16 0 0 1 28-5 13 13 0 0 1 13 16 11 11 0 0 1-8 17z"/><circle cx="19" cy="51" r="5" fill="#8f7bd0"/><circle cx="10" cy="60" r="3" fill="#8f7bd0"/><g fill="#fff"><circle cx="22" cy="28" r="3.500"/><circle cx="33" cy="28" r="3.500"/><circle cx="44" cy="28" r="3.500"/></g>', [spark('#8f7bd0')]],
+    tired: ['<path fill="#f5c84c" d="M28 6a28 28 0 1 0 28 40A24 24 0 0 1 28 6z"/><path d="M14 36q4 4 9 0" stroke="#7a5a12" stroke-width="3" fill="none" stroke-linecap="round"/>', [zed]],
+    sad: ['<path fill="#8fa6bd" d="M16 36a11 11 0 0 1 1-22 15 15 0 0 1 28-5 12 12 0 0 1 14 14 10 10 0 0 1-8 13z"/><path d="M20 43l-3 9M33 43l-4 14M46 43l-3 9" stroke="#3f8fd0" stroke-width="5" stroke-linecap="round"/>', [drop('#3f8fd0')]],
   };
 
-  window.fccFeel = (name, onChange) => {
-    const key = String(name || '').trim().toLowerCase(), s = SCENES[key];
-    if (!s) return onChange?.();
-    document.querySelector('.feel-show')?.remove();
-    const box = document.createElement('div');
-    box.className = 'feel-show';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Feeling ' + key);
-    box.innerHTML = `<div class="feel-card"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="feel-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient></defs><rect width="240" height="240" fill="url(#feel-bg)"/>${s[2]}</svg><h3>Feeling ${key}</h3>${onChange ? '<button type="button" class="smallbtn" data-fchange>Change</button> ' : ''}<button type="button" class="smallbtn" data-fclose>Close</button></div>`;
-    box.addEventListener('click', e => {
-      if (e.target.closest('[data-fchange]')) { box.remove(); onChange(); }
-      else if (e.target === box || e.target.closest('[data-fclose]')) box.remove();
-    });
+  window.fccFeel = (name, el) => {
+    const art = ART[String(name || '').trim().toLowerCase()];
+    if (!art || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelector('.feel-burst')?.remove();
+    const r = el.getBoundingClientRect(), box = document.createElement('div');
+    box.className = 'burst feel-burst';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.left = Math.min(Math.max(r.left + r.width / 2, 80), innerWidth - 80) + 'px';
+    box.style.top = Math.max(r.top - 8, 140) + 'px';
+    box.innerHTML = `<b>${svg(art[0])}</b>` + Array.from({ length: 8 }, (_, i) => `<i style="--a:${i * 45 + 22}deg">${svg(art[1][i % art[1].length])}</i>`).join('');
     document.body.append(box);
+    setTimeout(() => box.remove(), 1100);
   };
-  addEventListener('hashchange', () => document.querySelector('.feel-show')?.remove());
+  addEventListener('hashchange', () => document.querySelector('.feel-burst')?.remove());
 })();

@@ -71,9 +71,9 @@ const FEELS = ['happy', 'excited', 'grateful', 'relaxed', 'loved', 'celebrating'
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-feel]'); if (!t) return;
   const { feel, id, now } = t.dataset;
-  if (feel === 'view') return window.fccFeel(now);
+  if (feel === 'view') return window.fccFeel(now, t);
   if (!c?.user) return;
-  if (now) window.fccFeel(now, () => pickFeel(feel, id, now)); else pickFeel(feel, id, now);
+  pickFeel(feel, id, now);
 });
 
 function pickFeel(feel, id, now) {
@@ -85,7 +85,7 @@ function pickFeel(feel, id, now) {
     if (r.error) { box.querySelector('[role="status"]').textContent = value ? 'Could not save. Please try again.' : 'This post only has a feeling, so delete the post instead.'; return; }
     box.remove();
     const y = scrollY; await c.render(); scrollTo(0, y);
-    if (value) window.fccFeel(value);
+    if (value) { const again = document.querySelector(feel === 'post' ? `[data-feel="post"][data-id="${id}"]` : '[data-feel="profile"]'); window.fccFeel(value, again?.previousElementSibling || again); }
   });
 }
 

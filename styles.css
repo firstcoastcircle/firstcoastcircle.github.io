@@ -478,35 +478,11 @@ html body .feel-btn{border:1.5px solid #d7a22a;border-radius:99px;background:tra
 html body .feel-list button{border:1.5px solid #9cc7cd;border-radius:14px;background:#fff;color:#006778;padding:12px;font:700 14px 'DM Sans',sans-serif;text-transform:capitalize}
 html body .feel-list button.on{background:#006778;border-color:#006778;color:#fff}
 /* feeling animations */
-.feel-show{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(3,18,26,.72);animation:fx-in .2s ease}
-.feel-card{width:min(330px,100%);text-align:center;background:#fff;border-radius:26px;overflow:hidden;padding-bottom:16px;animation:fx-card .35s cubic-bezier(.2,1.4,.4,1)}
-.feel-card svg{display:block;width:100%;aspect-ratio:1}
-html body .feel-card h3{margin:12px 0;color:#006778;font:800 22px 'DM Sans',sans-serif;text-transform:capitalize}
-.feel-card g[class^="fx-"]{transform-box:fill-box;transform-origin:center}
-.feel-card .fx-spin{animation:fx-spin 9s linear infinite}
-.feel-card .fx-beat{animation:fx-beat 1.1s ease-in-out infinite}
-.feel-card .fx-pop{animation:fx-pop 1.4s ease-out infinite both}
-.feel-card .fx-grow{transform-origin:bottom;animation:fx-grow 1.6s cubic-bezier(.2,1.2,.4,1) both}
-.feel-card .fx-sway{transform-origin:bottom;animation:fx-sway 3s ease-in-out infinite}
-.feel-card .fx-wave{animation:fx-wave 2.4s linear infinite}
-.feel-card .fx-float{animation:fx-float 2.8s ease-in infinite both}
-.feel-card .fx-fall{animation:fx-fall 1.8s linear infinite both}
-.feel-card .fx-bob{animation:fx-bob 2.4s ease-in-out infinite}
-.feel-card .fx-rise{animation:fx-rise 1.6s ease-in-out infinite}
-.feel-card .fx-twinkle{animation:fx-twinkle 1.6s ease-in-out infinite}
-.feel-card .fx-zzz{animation:fx-zzz 2.2s ease-in-out infinite both}
-.feel-card .fx-flame{transform-box:fill-box;transform-origin:top;animation:fx-beat .25s linear infinite}
-@keyframes fx-in{from{opacity:0}}
-@keyframes fx-card{from{transform:scale(.7);opacity:0}}
-@keyframes fx-spin{to{transform:rotate(360deg)}}
-@keyframes fx-beat{50%{transform:scale(1.1)}}
-@keyframes fx-pop{0%{transform:scale(.1);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
-@keyframes fx-grow{from{transform:scale(0)}}
-@keyframes fx-sway{50%{transform:rotate(5deg)}}
-@keyframes fx-wave{to{transform:translateX(80px)}}
-@keyframes fx-float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-230px);opacity:0}}
-@keyframes fx-fall{to{transform:translateY(130px);opacity:.2}}
-@keyframes fx-bob{50%{transform:translateY(-9px)}}
-@keyframes fx-rise{50%{transform:translateY(-22px)}}
-@keyframes fx-twinkle{50%{opacity:.2}}
-@keyframes fx-zzz{0%{opacity:0;transform:translateY(12px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.feel-own{display:inline-flex;align-items:center;gap:4px}
+html body .feel-edit{border:0;background:none;color:#61766b;padding:4px 6px;cursor:pointer}
+.burst.feel-burst b svg{display:block;width:84px;height:84px}
+.burst.feel-burst i svg{display:block;width:17px;height:17px}
+.burst.feel-burst b{animation:feel-pop 1s ease-out both}
+.burst.feel-burst i{animation:feel-fly .9s ease-out both}
+@keyframes feel-pop{0%{scale:.2;opacity:0}30%{scale:1.2;opacity:1}70%{scale:1;opacity:1}100%{scale:1;opacity:0;transform:translateY(-55px)}}
+@keyframes feel-fly{from{transform:rotate(var(--a)) translateY(-20px);opacity:1}to{transform:rotate(var(--a)) translateY(-80px);opacity:0}}
