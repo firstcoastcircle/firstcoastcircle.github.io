@@ -156,3 +156,4 @@ html body .likes-privacy button[aria-pressed="true"]{background:#006778;border-c
 html body .comment-actions button{border:0;background:none;padding:3px 0;font-size:12px;font-weight:700;color:#006778}
 html body .comment-actions button[aria-pressed="true"]{color:#b7791f}
 .comment .comment-box{margin-top:6px}
+html body .comment-name{font-weight:800;color:#006778;text-decoration:underline;text-underline-offset:2px}
