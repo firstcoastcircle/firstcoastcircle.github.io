@@ -199,3 +199,9 @@ html body .dm-list .bubble.mine a{color:#f2c14e!important}
 .bubble small{display:block;font-size:10px;opacity:.7;margin-top:2px}
 #dm-form{display:flex;gap:8px}
 html body #dm-form input{flex:1;min-width:0;border:1.5px solid #9cc7cd;border-radius:99px;padding:10px 14px;font:16px 'DM Sans',sans-serif}
+.safety{display:flex;justify-content:center;gap:18px;margin:8px 0}
+html body .safety button{border:0;background:none;color:#8a5a5a;font:700 12px 'DM Sans',sans-serif;padding:4px}
+html body .sheet :is(select,textarea){width:100%;margin-bottom:8px;border:1.5px solid #9cc7cd;border-radius:14px;padding:10px 12px;font:16px 'DM Sans',sans-serif;background:#fff;color:#006778}
+.forgot{text-align:center;margin:12px 0 0;font-weight:700}
+.report-actions{display:flex;flex-wrap:wrap;gap:8px}
+blockquote{margin:8px 0;padding:6px 10px;border-left:3px solid #d7a22a;white-space:pre-wrap;overflow-wrap:anywhere}
