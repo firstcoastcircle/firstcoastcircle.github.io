@@ -75,3 +75,4 @@ html.night body .post-actions :is(.mini,button.count-link){color:#6fd3df}
 html.night body .comment-box input{background:#16233a;color:#e6eef5;border-color:#2c4468}
 html.night body #app :is(.post-top .who a,.comment-name,.who-link),html.night body .sheet .who-link{color:#e6eef5!important}
 html.night body :is(.v-answer input,#v-host input,#v-vote input,#v-post input,#v-post textarea,#v-post select){background:#16233a;color:#e6eef5;border-color:#2c4468}
+html.night body .feel-btn{color:#6fd3df}

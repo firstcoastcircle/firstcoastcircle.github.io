@@ -66,6 +66,22 @@ document.addEventListener('click', e => { if (held) { held = false; e.preventDef
 document.addEventListener('pointerdown', e => { if (!tab(e)) held = false; }, true);
 document.addEventListener('click', e => { if (e.target.closest('[data-accounts]')) accounts(); });
 
+/* ---------- tap a feeling to change it ---------- */
+const FEELS = ['happy', 'excited', 'grateful', 'relaxed', 'loved', 'celebrating', 'motivated', 'thoughtful', 'tired', 'sad'];
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-feel]'); if (!t || !c?.user) return;
+  const { feel, id, now } = t.dataset;
+  const box = sheet(`<h3>How are you feeling?</h3><div class="feel-list">${FEELS.map(f => `<button type="button" data-pick="${f}" class="${f === now ? 'on' : ''}">${f}</button>`).join('')}</div>${now ? '<button type="button" class="smallbtn" data-pick="">Remove feeling</button> ' : ''}<button type="button" class="smallbtn" data-aclose>Close</button><p class="mini" role="status"></p>`, 'Feeling');
+  box.addEventListener('click', async ev => {
+    const pick = ev.target.closest('[data-pick]'); if (!pick) return;
+    const value = pick.dataset.pick;
+    const r = feel === 'post' ? await c.db.rpc('set_post_feeling', { post: id, value }) : await c.db.from('profiles').update({ mood: value }).eq('id', c.user.id);
+    if (r.error) { box.querySelector('[role="status"]').textContent = value ? 'Could not save. Please try again.' : 'This post only has a feeling, so delete the post instead.'; return; }
+    box.remove();
+    const y = scrollY; await c.render(); scrollTo(0, y);
+  });
+});
+
 /* ---------- delete account ---------- */
 async function emptyFolder(bucket, id) {
   for (let i = 0; i < 20; i++) {

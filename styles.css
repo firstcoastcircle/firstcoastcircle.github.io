@@ -472,3 +472,8 @@ html body .v-grid a{display:flex;flex-direction:column;justify-content:flex-end;
 html body :is(.v-answer input,#v-host input,#v-vote input,#v-post input,#v-post textarea,#v-post select){flex:1;min-width:0;width:100%;box-sizing:border-box;border:1.5px solid #9cc7cd;border-radius:14px;padding:10px 12px;font:500 16px 'DM Sans',sans-serif;background:#fff;color:#123}
 #v-post{display:flex;flex-direction:column;gap:8px}
 .v-votes{list-style:none;margin:12px 0 0;padding:0}.v-votes li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e6eef0}
+/* tappable feelings */
+html body .feel-btn{border:1.5px solid #d7a22a;border-radius:99px;background:transparent;color:#006778;padding:5px 12px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.feel-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+html body .feel-list button{border:1.5px solid #9cc7cd;border-radius:14px;background:#fff;color:#006778;padding:12px;font:700 14px 'DM Sans',sans-serif;text-transform:capitalize}
+html body .feel-list button.on{background:#006778;border-color:#006778;color:#fff}
