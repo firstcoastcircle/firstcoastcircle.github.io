@@ -18,10 +18,30 @@ const INFO = {
   collective: { cat: 'Festivals', art: ['#3b1d6e', '#e0569b', 'star'], last: '2027-03-21', address: '1000 Water St, Jacksonville, FL 32204', facts: [['What', 'Anime, comics, sci-fi and pop culture convention'], ['Hours', 'Check the official page']] },
   ironman: { cat: 'Sports', art: ['#0b2a4a', '#d7a22a', 'globe'], facts: [['Course', 'City streets and along the St. Johns River'], ['Edition', 'Second year in Jacksonville']] }
 };
-const info = e => INFO[e.id] || { cat: 'Member events', art: ['#006778', '#d7a22a', 'users'], facts: [] };
+const ART = { Holiday: ['#14532d', '#b3243b', 'star'], Markets: ['#2f7d5b', '#d7a22a', 'bag'], Music: ['#1b1b3a', '#8a7fd0', 'music'], Comedy: ['#4a1d4f', '#e0569b', 'ticket'], 'Food & social': ['#6b4226', '#d7a22a', 'chat'], Community: ['#006778', '#d7a22a', 'users'], Festivals: ['#3b1d6e', '#e0569b', 'star'], Sports: ['#14532d', '#6fbf73', 'flag'], 'Run & fitness': ['#00566a', '#35b0c4', 'flame'], Family: ['#1f5f8b', '#f0b35a', 'heart'], Arts: ['#5a2a27', '#d98c5f', 'camera'] };
+const info = e => INFO[e.id] || (e.pub ? { cat: e.cat, art: ART[e.cat], start: e.start, end: e.end || (e.start && (e.start >= '23:00' ? '23:59' : String(+e.start.slice(0, 2) + 1).padStart(2, '0') + e.start.slice(2))), address: e.address, facts: e.checked ? [['Listing checked', e.checked]] : [] } : { cat: 'Member events', art: ['#006778', '#d7a22a', 'users'], facts: [] });
+const addDay = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const long = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// database listings: repeating ones roll forward to their next date on their own
+function fromRow(r) {
+  let date = r.date;
+  if (r.days?.length) {
+    if (date < today()) date = today();
+    for (let i = 0; i < 7 && !r.days.includes(new Date(date + 'T12:00:00Z').getUTCDay()); i++) date = addDay(date, 1);
+    if (r.last_date && date > r.last_date) return null;
+  }
+  const end = r.days?.length ? date : r.last_date || date;
+  if (end < today()) return null;
+  const time = r.time_note || (r.start_time ? clock(r.start_time) + (r.end_time ? '–' + clock(r.end_time) : '') : 'Time not listed');
+  const repeats = r.days?.length && r.days.length < 7 && !r.last_date ? `Every ${r.days.map(d => DAY[d]).join(' and ')} · next ` : r.days?.length === 7 ? 'Open daily · ' : '';
+  const when = (end !== date ? (date <= today() ? 'Through ' + long(end) : long(date) + ' to ' + long(end)) : repeats + long(date)) + ' · ' + time;
+  return { pub: true, id: r.days?.length ? `${r.id}-${date}` : r.id, name: r.name, cat: r.category, date, last: end, when, where: r.place, address: r.address, info: r.info, url: /^https?:/i.test(r.url || '') ? r.url : '', start: r.start_time, end: r.end_time, checked: r.checked_on };
+}
 const where = e => info(e).where || e.where;
 const today = () => new Date().toLocaleDateString('en-CA');
-const last = e => info(e).last || e.date;
+const last = e => e.last || info(e).last || e.date;
 const days = d => Math.round((new Date(d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5);
 const countdown = e => { const n = days(e.date); return n > 1 ? `In ${n} days` : n === 1 ? 'Tomorrow' : n === 0 ? 'Today' : days(last(e)) >= 0 ? 'Happening now' : 'Ended'; };
 const isFree = e => /^free\b/i.test(e.info || '') || (info(e).facts || []).some(f => f[0] === 'Price' && /^free/i.test(f[1]));
@@ -49,15 +69,16 @@ function ics(e) {
 }
 
 let filter = 'All', term = '';
-const FILTERS = ['All', 'This month', 'Free', 'Music', 'Run & fitness', 'Sports', 'Food & social', 'Community', 'Festivals', 'Fitness', 'Member events'];
-const matches = e => (filter === 'All' || (filter === 'This month' ? days(e.date) <= 31 : filter === 'Free' ? isFree(e) : filter === 'Run & fitness' ? /fitness/i.test(info(e).cat) : info(e).cat === filter)) && (!term || `${e.name} ${where(e)} ${e.info} ${info(e).cat}`.toLowerCase().includes(term));
+const FILTERS = ['All', 'This week', 'This month', 'Holiday', 'Markets', 'Free', 'Music', 'Comedy', 'Family', 'Arts', 'Run & fitness', 'Sports', 'Food & social', 'Community', 'Festivals', 'Fitness', 'Member events'];
+const matches = e => (filter === 'All' || (filter === 'This week' ? days(e.date) <= 7 : filter === 'This month' ? days(e.date) <= 31 : filter === 'Free' ? isFree(e) : filter === 'Run & fitness' ? /fitness/i.test(info(e).cat) : info(e).cat === filter)) && (!term || `${e.name} ${where(e)} ${e.info} ${info(e).cat}`.toLowerCase().includes(term));
 
 async function list(all) {
-  const at = location.hash, upcoming = all.filter(e => last(e) >= today());
+  const at = location.hash, soon = e => e.date > today() ? e.date : today(), ongoing = e => e.date < today() ? 1 : 0;
+  const upcoming = all.filter(e => last(e) >= today()).sort((a, b) => soon(a).localeCompare(soon(b)) || ongoing(a) - ongoing(b) || a.date.localeCompare(b.date));
   const [r, p] = c.user ? await Promise.all([c.db.from('event_rsvps').select('*').in('event_id', upcoming.map(e => e.id)), c.db.from('event_photos').select('event_id,photo_url,user_id').in('event_id', upcoming.map(e => e.id)).order('created_at', { ascending: true })]) : [{ data: [] }, { data: [] }];
   if (location.hash !== at) return;
   const rows = r.data || [], covers = await adminCovers(p.data || []);
-  const used = FILTERS.filter(f => ['All', 'This month', 'Free'].includes(f) || upcoming.some(e => info(e).cat === f));
+  const used = FILTERS.filter(f => ['All', 'This week', 'This month', 'Free'].includes(f) || upcoming.some(e => info(e).cat === f));
   const chips = used.filter(f => f !== 'Fitness');
   const draw = () => {
     const grid = document.getElementById('e-grid'); if (!grid) return;
@@ -144,6 +165,9 @@ window.fccRoutes.events = async (ctx, id) => {
   c = ctx;
   const all = window.fccEventList;
   await window.fccEvents?.(ctx, all);
+  const q = await ctx.db.from('public_events').select('*').limit(500);
+  for (let i = all.length - 1; i >= 0; i--) if (all[i].pub) all.splice(i, 1);
+  for (const row of q.data || []) { const e = fromRow(row); if (e) all.push(e); }
   const one = all.find(e => e.id === id);
   return one ? detail(one) : list(all);
 };
