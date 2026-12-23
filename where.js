@@ -52,18 +52,19 @@
       ${tips.filter(t => t.venue_id === v.id).slice(0, 3).map(t => `<p class="w-tip"><x-i n=chat></x-i><span>${esc(t.tip)}</span><small>${Math.max(0, Math.round((Date.now() - new Date(t.created_at)) / 60000))}m ago</small>${t.reporter ? `<button type="button" data-wtipdel="${v.id}" data-who="${t.reporter}" aria-label="Remove tip">✕</button>` : ''}</p>`).join('')}
       ${s.open ? `<p class="w-ask">There now? How busy is it?</p><div class="w-report">${LEVELS.map((l, i) => `<button type="button" data-wlevel="${i + 1}" data-id="${v.id}">${l}</button>`).join('')}</div>` : ''}
       ${s.open ? `<div class="w-tipbox"><input data-wdraft="${v.id}" maxlength="80" placeholder="Add a tip: “parking’s full”" aria-label="Quick tip about ${esc(v.name)}" value="${esc(drafts[v.id] || '')}"><button type="button" data-wtip="${v.id}">Share</button></div><p class="mini w-say" role="status"></p>` : ''}
-      <button type="button" class="w-stamp ${stamps.has('v-' + v.id) ? 'got' : ''}" data-wstamp="${v.id}" aria-pressed="${stamps.has('v-' + v.id)}"><x-i n=${stamps.has('v-' + v.id) ? 'check' : 'pin'}></x-i>${stamps.has('v-' + v.id) ? 'Stamped' : 'I’m here · stamp my card'}</button>
+      <button type="button" class="w-stamp ${stamps.has('v-' + v.id) ? 'got' : ''}" data-wstamp="${v.id}" aria-pressed="${stamps.has('v-' + v.id)}"><x-i n=${stamps.has('v-' + v.id) ? 'check' : 'pin'}></x-i>${stamps.has('v-' + v.id) ? 'Stamped' : 'I’m here · check my location'}</button><p class="mini w-stampsay" role="status"></p>
       <details><summary>Weekly hours</summary><ul>${week}</ul><p class="mini">Hours checked ${new Date(v.checked_on + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${v.source_url ? ` · <a href="${esc(v.source_url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</p>
       <a class="smallbtn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.address)}"><x-i n=pin></x-i>Directions</a>
-      ${c.me?.is_admin ? `<button type="button" class="smallbtn" data-wedit="${v.id}">Edit</button> <button type="button" class="smallbtn" data-wdel="${v.id}">Remove</button>` : ''}</details></article>`;
+      ${c.me?.is_admin ? `<button type="button" class="smallbtn" data-wedit="${v.id}">Edit</button> <button type="button" class="smallbtn" data-wdel="${v.id}">Remove</button> <button type="button" class="smallbtn" data-wpin="${v.id}">Set map pin to where I am</button>` : ''}</details></article>`;
   }
 
   function stampCard() {
     const mine = venues.filter(v => stamps.has('v-' + v.id)), n = mine.length, next = RANKS.find(r => r[0] > n), rank = [...RANKS].reverse().find(r => n >= r[0]);
     const op = mine.filter(v => /orange park/i.test(v.address || '')).length;
     return `<header><h3>Your Jax stamp card</h3><b>${n}</b></header><div class="w-dots">${Array.from({ length: next ? Math.max(5, next[0]) : n }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
-      <p class="mini">${rank ? `Rank: <b>${rank[1]}</b>. ` : ''}${next ? `${next[0] - n} more to reach ${next[1]}.` : 'Top rank reached.'}${op >= 3 ? ' Badge: <b>Orange Park Regular</b>.' : ''}</p><p class="mini">Honor system. Only you can see your stamps. <a href="#passport">Jax Passport</a></p>`;
+      <p class="mini">${rank ? `Rank: <b>${rank[1]}</b>. ` : ''}${next ? `${next[0] - n} more to reach ${next[1]}.` : 'Top rank reached.'}${op >= 3 ? ' Badge: <b>Orange Park Regular</b>.' : ''}</p><p class="mini">Stamps need your location while you’re there. It’s checked once and not saved. Only you can see your stamps. <a href="#passport">Jax Passport</a></p>`;
   }
+  const here = () => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => ok(p.coords), no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }) : no());
   const paintCard = () => { const el = document.querySelector('.w-passcard'); if (el) el.innerHTML = stampCard(); };
 
   // spin where to next: up to 8 matching places, open ones when there are any
@@ -145,7 +146,7 @@
     if (t.id === 'w-zip' && (t.value.length === 5 || !t.value)) { pick.zip = t.value; drawWheel(); }
   });
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-wlevel],[data-wedit],[data-wdel],[data-wspin],[data-wshow],[data-wstamp],[data-wtip],[data-wtipdel]'); if (!t || !c?.user) return;
+    const t = e.target.closest('[data-wlevel],[data-wedit],[data-wdel],[data-wspin],[data-wshow],[data-wstamp],[data-wtip],[data-wtipdel],[data-wpin]'); if (!t || !c?.user) return;
     const d = t.dataset;
     const fail = () => { t.disabled = false; alert('Could not save that. Please try again.'); };
     if ('wspin' in d) return spin(t);
@@ -153,8 +154,23 @@
     if (d.wstamp) {
       const spot = 'v-' + d.wstamp, had = stamps.has(spot);
       if (had && !confirm('Remove this stamp?')) return;
+      const say = t.closest('.w-card').querySelector('.w-stampsay');
       t.disabled = true;
-      const r = had ? await c.db.from('passport_stamps').delete().eq('user_id', c.user.id).eq('spot', spot) : await c.db.from('passport_stamps').insert({ user_id: c.user.id, spot });
+      let r;
+      if (had) r = await c.db.from('passport_stamps').delete().eq('user_id', c.user.id).eq('spot', spot);
+      else {
+        say.textContent = 'Checking your location…';
+        let at;
+        try { at = await here(); }
+        catch (err) { t.disabled = false; say.textContent = err?.code === 1 ? 'Location is turned off. Allow it for this site in your phone or browser settings, then try again.' : 'Couldn’t get your location. Step outside or try again.'; return; }
+        r = await c.db.rpc('stamp_venue', { venue: d.wstamp, at_lat: at.latitude, at_lng: at.longitude, accuracy: at.accuracy });
+        if (r.error) {
+          const m = r.error.message || '';
+          t.disabled = false;
+          say.textContent = /FAR/.test(m) ? 'You don’t seem to be there yet. Stamp it once you arrive.' : /WEAK/.test(m) ? 'Your location isn’t precise enough. Turn on precise location and try again.' : /NO_PIN/.test(m) ? 'This place isn’t set up for stamps yet.' : 'Could not stamp. Please try again.';
+          return;
+        }
+      }
       if (r.error) return fail();
       had ? stamps.delete(spot) : stamps.add(spot); paint(); paintCard();
     } else if (d.wtip) {
@@ -174,6 +190,12 @@
       const r = await c.db.rpc('report_busy', { venue: d.id, level: Number(d.wlevel) });
       if (r.error) { t.disabled = false; return alert('Could not save that. Please try again.'); }
       await load(); paint();
+    } else if (d.wpin) {
+      if (!confirm('Use your current location as this place’s map pin? Only do this while you’re standing there.')) return;
+      let at; try { at = await here(); } catch { return alert('Couldn’t get your location.'); }
+      if (at.accuracy > 100) return alert('Your location isn’t precise enough right now. Try again outside.');
+      const r = await c.db.from('venues').update({ lat: at.latitude, lng: at.longitude }).eq('id', d.wpin);
+      alert(r.error ? 'Could not save the pin.' : 'Map pin saved.');
     } else if (d.wedit) {
       const v = venues.find(x => x.id === d.wedit), f = document.getElementById('w-form');
       f.reset();
