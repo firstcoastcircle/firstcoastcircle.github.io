@@ -440,3 +440,20 @@ html body #app article.card .slides img.post-media{flex:0 0 100%;width:100%;marg
 html body .tabs a>span.m-face img,html body .tabs a>span.m-face i{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #56707a;display:grid;place-items:center;background:#006778;color:#fff;font:800 12px 'DM Sans',sans-serif}
 html body .tabs a.active>span.m-face{background:none;box-shadow:none}
 html body .tabs a.active>span.m-face img,html body .tabs a.active>span.m-face i{border-color:#f2c14e}
+/* one type style everywhere, including post counts and comments */
+html body :is(button,input,textarea,select){font-family:'DM Sans',sans-serif}
+html body .post-actions :is(.mini,button.count-link){display:inline-flex;align-items:center;gap:5px;font:700 14px 'DM Sans',sans-serif;color:#006778;text-decoration:none;padding:6px 4px}
+.post-actions :is(.mini,.count-link) x-i{margin:0;width:18px;height:18px}
+html body .comment p{font-size:15px;line-height:1.45}
+html body .comment-name{font-weight:700;text-decoration:none}
+html body .comment-actions button{font:700 13px 'DM Sans',sans-serif}
+html body .comment-box{display:flex;gap:8px;align-items:center;margin-top:12px}
+html body .comment-box input{flex:1;min-width:0;border:1.5px solid #9cc7cd;border-radius:99px;padding:10px 16px;font:500 16px 'DM Sans',sans-serif;background:#fff;color:#123}
+html body .comment-box button{flex:0 0 auto;font:700 14px 'DM Sans',sans-serif}
+/* usernames and headings share the site font */
+html body :is(h1,h2,h3,h4,strong,b,.brand,.comment-name,.who-link,.profile-hero h2,.page-head h1){font-family:'DM Sans',sans-serif}
+html body #app :is(.post-top .who a,.comment-name,.who-link,.e-comment a,.h-name,.person>a),html body .sheet :is(.who-link,.person>a),html body .top a[href="#profile/me"]{font-family:'DM Sans',sans-serif;font-weight:700;text-decoration:none}
+html body #app .post-top .who strong{font-size:15px;font-weight:700}
+html body #app :is(.post-top .who a,.comment-name,.who-link){color:#101820}
+html body .sheet .who-link{color:#101820}
+html body .profile-hero h2,html body .page-head h1{font-weight:700;letter-spacing:-.01em}
