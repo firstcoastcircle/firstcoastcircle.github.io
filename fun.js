@@ -211,7 +211,7 @@ async function after(ctx) {
     if ((here().slice(1) || 'feed') === 'feed' && !document.getElementById('f-stories')) c.app.insertAdjacentHTML('afterbegin', strip);
     cleanStories();
   }
-  if (at === 'profile') {
+  if (['profile', 'reposts', 'likes'].includes(at)) {
     const who = !id || id === 'me' ? c.user.id : id, start = here(), mine = await badgeList(who);
     const card = c.app.querySelector('.profile-hero .city') || c.app.querySelector('.card');
     if (here() === start && card && banner(who) && !c.app.querySelector('.f-creator'))

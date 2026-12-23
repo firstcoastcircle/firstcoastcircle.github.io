@@ -20,7 +20,7 @@ html.night body .likes-privacy span,html.night body .eyebrow,html.night body a:n
 html.night body .profile-stats b{color:#f3f7fa!important}
 html.night body :is(input:not([type=file]),textarea,select){background:#0b1525!important;border-color:#2f4a68!important;color:#f3f7fa!important}
 html.night body :is(input,textarea)::placeholder{color:#7f95ab!important}
-html.night body :is(.smallbtn,.outline,.action:not(.on),.likes-privacy button[aria-pressed="false"],.profile-tabs a:not(.current),.event-choices button:not(.on):not([aria-pressed="true"])){background:#1a2c45!important;border-color:#35557a!important;color:#bfeaf0!important}
+html.night body :is(.smallbtn,.outline,.action:not(.on),.likes-privacy button[aria-pressed="false"],.event-choices button:not(.on):not([aria-pressed="true"])){background:#1a2c45!important;border-color:#35557a!important;color:#bfeaf0!important}
 html.night body :is(.tag,.group-icon,.guide-tag){background:#1a2c45!important;color:#f2c14e!important}
 .morning-sky{display:none}
 html.morning{background:linear-gradient(#8ec5e8,#ffc9b0 42%,#ffd98a 68%,#f79a6b) fixed #ffd3a8}
@@ -63,3 +63,7 @@ html.night body .e-filters button.on{background:#d7a22a!important;color:#101820!
 html.night body .e-facts div{border-color:#24395a}
 html.night body :is(.h-chat>header,.h-msg:not(.mine) p,.h-stamp){background:#16233a!important;color:#e6eef5!important;border-color:#2c4468!important}
 html.night body .h-stamp.got{border-color:#d7a22a!important}
+html.night body .song-play:not(.on){background:#16233a!important;color:#f2c14e!important}
+html.night body .profile-tabs{background:#16233a!important;border-color:#2c4468!important}
+html.night body .profile-tabs a{color:#9fb3c8!important}
+html.night body .profile-tabs a.current{color:#fff!important}
