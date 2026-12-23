@@ -333,3 +333,25 @@ x-i[n=grid]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/
 .f-creator b x-i{width:34px;height:34px;margin:0}.group-icon x-i,.c-face x-i{margin:0}.c-face x-i{width:24px;height:24px}
 .f-toggle,.night-toggle{letter-spacing:.02em}
 html.night .f-tiles b x-i{color:#f2c14e}
+/* event pages */
+.e-cover{position:relative;aspect-ratio:2/1;overflow:hidden}.e-cover.big{aspect-ratio:16/11}
+.e-cover svg,.e-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.e-mark{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.e-mark x-i{width:56px;height:56px;margin:0;opacity:.95}
+.e-date{position:absolute;left:12px;top:12px;background:#fff;color:#101820;border-radius:12px;padding:6px 10px;text-align:center;font-size:11px;font-weight:800;text-transform:uppercase;line-height:1.2}.e-date b{display:block;font-size:20px}
+.e-count{position:absolute;right:12px;bottom:12px;background:#101820cc;color:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+html body :is(.e-card,.e-page){padding:0;overflow:hidden}.e-body{padding:14px 16px}
+.e-card h3{margin:8px 0}html body .e-card h3 a{color:inherit;text-decoration:none}.e-page h1{margin:8px 0;font-size:24px;line-height:1.2}
+html body .e-search{width:100%;box-sizing:border-box;border:1.5px solid #9cc7cd;border-radius:99px;padding:11px 16px;font:16px 'DM Sans',sans-serif;background:#fff;color:#123;margin-bottom:10px}
+.e-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+html body .e-filters button{flex:0 0 auto;border:1.5px solid #9cc7cd;background:#fff;color:#006778;border-radius:99px;padding:8px 14px;font:700 13px 'DM Sans',sans-serif}
+html body .e-filters button.on{background:#101820;border-color:#101820;color:#fff}
+.e-actions{display:flex;gap:8px;margin:14px 0 4px}
+html body .e-actions>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid #dcebed;background:#fff;color:#006778;border-radius:14px;padding:10px 4px;font:700 11px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.e-actions x-i{width:22px;height:22px;margin:0}
+.e-facts{margin:0}.e-facts div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #e6eef0}.e-facts dt{flex:0 0 92px;font-weight:800;font-size:13px}.e-facts dd{margin:0;flex:1}
+.e-times{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #d7a22a}.e-times li{margin:10px 0}.e-times b{display:block;font-size:13px}
+.e-going{display:flex;gap:12px;overflow-x:auto}html body .e-going a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit}.e-going small{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.e-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.e-gallery figure{margin:0}.e-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}.e-gallery figcaption{font-size:11px}
+html body :is(.e-gallery,.e-comment) button{background:none;border:0;color:#8a5a5a;font:700 11px 'DM Sans',sans-serif;padding:2px 4px}
+.e-comment{display:flex;gap:10px;margin:12px 0}.e-comment .dm-face{width:32px;height:32px;font-size:13px}.e-comment p{margin:2px 0 0}
+#e-form{display:flex;gap:8px}html body #e-form input{flex:1;min-width:0;border:1.5px solid #9cc7cd;border-radius:99px;padding:10px 14px;font:16px 'DM Sans',sans-serif;background:#fff;color:#123}
