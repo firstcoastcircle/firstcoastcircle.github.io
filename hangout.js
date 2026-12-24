@@ -49,6 +49,7 @@ const SPOTS = [
   ['treaty', 'Treaty Oak', 'Southbank'], ['sanmarco', 'San Marco Square', 'San Marco'], ['cummer', 'Cummer Museum of Art and Gardens', 'Riverside'], ['ram', 'Riverside Arts Market', 'Riverside'],
   ['memorial', 'Memorial Park', 'Riverside'], ['fivepoints', 'Five Points', 'Riverside']
 ];
+window.fccSpots = SPOTS;
 async function passport() {
   if (need('Jax Passport', 'collect stamps')) return;
   const at = here(), [s, b] = await Promise.all([c.db.from('passport_stamps').select('*').eq('user_id', c.user.id), c.db.rpc('passport_board')]);
