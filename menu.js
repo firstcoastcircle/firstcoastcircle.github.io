@@ -15,7 +15,7 @@ function open() {
     ['Explore', [['#updates', 'calendar', 'Local updates'], ['#resources', 'doc', 'Resources'], ['#cities', 'map', 'City circles'], ['#events', 'calendar', 'Events'], ['#market', 'bag', 'Market'], ['#businesses', 'star', 'Businesses'], ['#passport', 'map', 'Jax Passport']]],
     ['Fun', [['#games', 'trophy', 'Game Room'], ['#fun', 'grid', 'All fun stuff'], ['#picks', 'trophy', 'Game day picks'], ['#contest', 'camera', 'Photo contest'], ['#trivia', 'bulb', 'Jax trivia']]],
     ['More', [['#invite', 'userplus', 'Invite friends'], ['#rules', 'doc', 'Community rules'], ...(c.me?.is_admin ? [['#admin', 'lock', 'Admin', count('admin')]] : [])]]
-  ] : [['Welcome', [['#signup', 'userplus', 'Create account'], ['#login', 'users', 'Log in'], ['#events', 'calendar', 'Events'], ['#resources', 'doc', 'Resources'], ['#rules', 'doc', 'Community rules']]]];
+  ] : [['Welcome', [['#signup', 'userplus', 'Create account'], ['#login', 'users', 'Log in'], ['#rules', 'doc', 'Community rules']]]];
   const box = document.createElement('div'); box.className = 'm-menu';
   box.innerHTML = `<nav aria-label="Menu"><header><strong>First Coast Circle</strong><button type="button" data-mclose aria-label="Close menu">✕</button></header>${groups.map(([title, list]) => `<h4>${title}</h4><div>${list.map(item).join('')}</div>`).join('')}${member ? '<button type="button" class="m-wide" data-accounts>Switch account or sign out</button>' : ''}</nav>`;
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('a,[data-mclose],[data-accounts]')) box.remove(); });

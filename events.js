@@ -163,6 +163,7 @@ document.addEventListener('submit', async ev => {
 
 window.fccRoutes.events = async (ctx, id) => {
   c = ctx;
+  if (!c.user) { c.app.innerHTML = c.head('Jacksonville', 'Events', 'Sign in to see local events.') + c.gate('see events'); return; }
   const all = window.fccEventList;
   await window.fccEvents?.(ctx, all);
   const q = await ctx.db.from('public_events').select('*').limit(500);

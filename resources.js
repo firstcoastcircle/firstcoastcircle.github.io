@@ -1,4 +1,4 @@
-/* Resources: food help, unemployment, free and low-cost adult education. Open to everyone. */
+/* Resources: food help, unemployment, free and low-cost adult education. Members only. */
 (() => {
 const CHECKED = 'December 23, 2026';
 const tel = (n, label) => `<a class="g-btn go" href="tel:${n.replace(/[^0-9]/g, '')}">Call ${label || n}</a>`;
@@ -40,7 +40,8 @@ const SECTIONS = [
     item('Veterans: rent and utility help', '<p>One-time emergency help for qualifying veterans with a past-due bill. Appointment required, so be on time.</p>', tel('904-255-5550') + web('https://www.jacksonville.gov/departments/military-and-veterans-affairs/social-services', 'City veterans office'))
   ]]
 ];
-(window.fccRoutes ||= {}).resources = ({ app, head }) => {
+(window.fccRoutes ||= {}).resources = ({ app, head, gate, user }) => {
+  if (!user) { app.innerHTML = head('Community', 'Resources', 'Sign in to see local resources.') + gate('see resources'); return; }
   app.innerHTML = `${head('Community', 'Resources', 'Free and low-cost help in Jacksonville.')}<p class="r-jump">${SECTIONS.map(([id, t]) => `<button type="button" class="g-btn" data-rjump="${id}">${t}</button>`).join('')}</p>${SECTIONS.map(([id, t, list]) => `<h2 id="r-${id}" class="r-title">${t}</h2>${list.join('')}`).join('')}<p class="mini">Checked ${CHECKED}. Rules, hours and dates can change, so confirm on the official page. First Coast Circle is not a government agency.</p>`;
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-rjump]'); if (b) document.getElementById('r-' + b.dataset.rjump)?.scrollIntoView({ behavior: 'smooth' }); });
