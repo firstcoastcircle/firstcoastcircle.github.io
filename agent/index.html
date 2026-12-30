@@ -65,11 +65,11 @@ form.set{display:grid;gap:16px}form.set label{display:grid;gap:6px;font-weight:6
 </style>
 <main id="main" hidden>
 <section class="tab wrap" id="t-chat"><div id="setup" hidden><h3>One step left: connect the free AI</h3><ol>
-<li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, sign in with a Google account and create an API key. Leave billing off, so it stays free.</li>
-<li>Copy the key.</li>
-<li>Open your <a href="https://supabase.com/dashboard/project/aedewwlutefmptipfyqj/functions/secrets" target="_blank" rel="noopener">Supabase secrets page</a>. Add a secret named GEMINI_API_KEY, paste the key as its value, and save.</li></ol>
-<p>On the free tier, Google may use what you type to improve its products, and people there may review it. Keep private details out.</p>
-<button class="fill" id="recheck">Check again</button></div><div id="empty"><h2>What can I take care of?</h2><p>Type a message below, or press Call and talk. I can answer questions, check the weather, keep your to-do list and remember what you tell me to.</p><div id="ideas"></div></div><div id="log" aria-live="polite"></div></section>
+<li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, sign in with Google and tap Create API key. Leave billing off, so it stays free.</li>
+<li>Copy the key, come back here, and paste it below.</li></ol>
+<form id="keyForm" autocomplete="off"><label for="keyIn" style="font-weight:600">Google API key</label><input id="keyIn" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your key" style="margin:6px 0 10px"><button class="fill" id="keyBtn">Connect Scout</button></form>
+<p class="err" id="keyErr" role="alert" style="margin:10px 0 0"></p>
+<p style="margin:10px 0 0;font-size:15px">On the free tier, Google may use what you type to improve its products, and people there may review it. Keep private details out.</p></div><div id="empty"><h2>What can I take care of?</h2><p>Type a message below, or press Call and talk. I can answer questions, check the weather, keep your to-do list and remember what you tell me to.</p><div id="ideas"></div></div><div id="log" aria-live="polite"></div></section>
 <section class="tab wrap" id="t-todo" hidden><h2>To-dos</h2><p>Add them here, or just tell your agent.</p><form class="add" id="todoForm"><input id="todoIn" placeholder="New to-do" aria-label="New to-do" maxlength="300"><button class="fill">Add</button></form><div id="todos"></div></section>
 <section class="tab wrap" id="t-memory" hidden><h2>Memory</h2><p>What your agent keeps in mind in every chat and call. Leave out private details: on the free AI tier, Google may review what you share.</p><form class="add" id="memForm"><input id="memIn" placeholder="Something to remember" aria-label="Something to remember" maxlength="500"><button class="fill">Save</button></form><div id="mems"></div></section>
 <section class="tab wrap" id="t-settings" hidden><h2>Settings</h2><p>Make it yours.</p><form class="set" id="setForm">
@@ -173,7 +173,7 @@ function draw(){
 function fillSet(){$('sName').value=S.set.name;$('sAbout').value=S.set.about;fillVoices();$('sRate').value=String(S.set.rate)}
 
 /* the agent */
-const WHY={signed_out:'Your sign-in ended. Reload and sign in again.',private:'This agent is private to the site admin.',no_key:'The AI is not connected yet. Follow the steps at the top of Chat.',bad_key:"The AI key isn't working. Check GEMINI_API_KEY in Supabase.",daily_limit:"You've used today's free messages. They reset at 3 AM Eastern.",busy:'The AI is busy. Wait a moment and try again.',cancelled:'Stopped.'};
+const WHY={signed_out:'Your sign-in ended. Reload and sign in again.',private:'This agent is private to the site admin.',no_key:'The AI is not connected yet. Follow the steps at the top of Chat.',bad_key:"The AI key isn't working. Paste a new one at the top of Chat.",daily_limit:"You've used today's free messages. They reset at 3 AM Eastern.",busy:'The AI is busy. Wait a moment and try again.',cancelled:'Stopped.'};
 async function invoke(body,signal){const {data,error}=await sb.functions.invoke('my-agent',{body,signal});if(!error)return data;if(signal?.aborted)throw{code:'cancelled'};throw (await error.context?.json?.().catch(()=>null))||{code:'network'}}
 async function check(){try{const r=await invoke({check:true});$('setup').hidden=r.ready;return r.ready}catch{return null}}
 async function ask(u,call=false){
@@ -187,7 +187,7 @@ async function ask(u,call=false){
     if(!r.saved)toast("That answer wasn't saved to your history.");
     loadItems().catch(()=>{});return d.a;
   }catch(e){
-    S.busy=false;t.err=WHY[e?.code]||'Something went wrong. Try again.';if(e?.code==='no_key')$('setup').hidden=false;draw();
+    S.busy=false;t.err=WHY[e?.code]||'Something went wrong. Try again.';if(e?.code==='no_key'||e?.code==='bad_key')$('setup').hidden=false;draw();
     if(call&&e?.code!=='cancelled')$('cap').textContent=t.err;
     return null}}
 const clean=s=>String(s).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#{1,4} /gm,'');
@@ -255,7 +255,11 @@ let armed=0;
 $('clear').onclick=async()=>{if(Date.now()-armed>5000){armed=Date.now();$('clear').textContent='Tap again to delete it for good';setTimeout(()=>$('clear').textContent='Delete chat history',5000);return}
   armed=0;$('clear').textContent='Delete chat history';S.pending=null;
   const {error}=await sb.from('agent_turns').delete().gt('created_at','2000-01-01');if(error)return fail();S.turns=[];draw();toast('Chat history deleted')};
-$('recheck').onclick=async()=>{const r=await check();toast(r?'Connected. Say hello.':r===false?'Not connected yet. Check the secret name and save it.':"Couldn't check. Try again.")};
+$('keyForm').onsubmit=async e=>{e.preventDefault();const k=$('keyIn').value.trim();$('keyErr').textContent='';if(!k)return $('keyErr').textContent='Paste your key first.';
+  $('keyBtn').disabled=true;$('keyBtn').textContent='Connecting...';
+  try{await invoke({new_key:k});$('keyIn').value='';$('setup').hidden=true;S.pending=null;draw();toast('Connected. Say hello.')}
+  catch(x){$('keyErr').textContent=x?.code==='bad_key'?"Google didn't accept that key. Copy the whole key again and paste it here.":WHY[x?.code]||"Couldn't connect. Try again."}
+  $('keyBtn').disabled=false;$('keyBtn').textContent='Connect Scout'};
 
 /* sign in and start */
 const show=on=>{$('gate').hidden=on;$('main').hidden=!on;$('compose').hidden=!on;document.querySelector('nav').hidden=!on;$('callBtn').hidden=!on};
