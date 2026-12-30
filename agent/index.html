@@ -64,13 +64,14 @@ form.set{display:grid;gap:16px}form.set label{display:grid;gap:6px;font-weight:6
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 </style>
 <main id="main" hidden>
-<section class="tab wrap" id="t-chat"><div id="setup" hidden><h3>One step left: connect the AI</h3><ol>
-<li>Make an account at <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a>, add a little credit, and turn auto-reload off.</li>
-<li>Create an API key there and copy it.</li>
-<li>Open your <a href="https://supabase.com/dashboard/project/aedewwlutefmptipfyqj/functions/secrets" target="_blank" rel="noopener">Supabase secrets page</a>. Add a secret named ANTHROPIC_API_KEY, paste the key as its value, and save.</li></ol>
-<button class="fill" id="recheck">Check again</button></div><div id="empty"><h2>What can I take care of?</h2><p>Type a message below, or press Call and talk. I can look things up, keep your to-do list and remember what you tell me to.</p><div id="ideas"></div></div><div id="log" aria-live="polite"></div></section>
+<section class="tab wrap" id="t-chat"><div id="setup" hidden><h3>One step left: connect the free AI</h3><ol>
+<li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, sign in with a Google account and create an API key. Leave billing off, so it stays free.</li>
+<li>Copy the key.</li>
+<li>Open your <a href="https://supabase.com/dashboard/project/aedewwlutefmptipfyqj/functions/secrets" target="_blank" rel="noopener">Supabase secrets page</a>. Add a secret named GEMINI_API_KEY, paste the key as its value, and save.</li></ol>
+<p>On the free tier, Google may use what you type to improve its products, and people there may review it. Keep private details out.</p>
+<button class="fill" id="recheck">Check again</button></div><div id="empty"><h2>What can I take care of?</h2><p>Type a message below, or press Call and talk. I can answer questions, check the weather, keep your to-do list and remember what you tell me to.</p><div id="ideas"></div></div><div id="log" aria-live="polite"></div></section>
 <section class="tab wrap" id="t-todo" hidden><h2>To-dos</h2><p>Add them here, or just tell your agent.</p><form class="add" id="todoForm"><input id="todoIn" placeholder="New to-do" aria-label="New to-do" maxlength="300"><button class="fill">Add</button></form><div id="todos"></div></section>
-<section class="tab wrap" id="t-memory" hidden><h2>Memory</h2><p>What your agent keeps in mind in every chat and call. Leave out passwords and card numbers.</p><form class="add" id="memForm"><input id="memIn" placeholder="Something to remember" aria-label="Something to remember" maxlength="500"><button class="fill">Save</button></form><div id="mems"></div></section>
+<section class="tab wrap" id="t-memory" hidden><h2>Memory</h2><p>What your agent keeps in mind in every chat and call. Leave out private details: on the free AI tier, Google may review what you share.</p><form class="add" id="memForm"><input id="memIn" placeholder="Something to remember" aria-label="Something to remember" maxlength="500"><button class="fill">Save</button></form><div id="mems"></div></section>
 <section class="tab wrap" id="t-settings" hidden><h2>Settings</h2><p>Make it yours.</p><form class="set" id="setForm">
 <label>Agent name<input id="sName" maxlength="30"></label>
 <label>How it should act<textarea id="sAbout" rows="4" maxlength="2000" placeholder="For example: keep answers short, and explain things in plain words."></textarea></label>
@@ -147,7 +148,7 @@ const TABS=[['chat','Chat'],['todo','To-dos'],['memory','Memory'],['settings','S
 $('nav').append(...TABS.map(([k,l])=>{const b=el('button','',l);b.onclick=()=>go(k);b.dataset.k=k;return b}));
 const down=()=>{$('main').scrollTop=$('main').scrollHeight};
 function go(k){S.tab=k;for(const [t] of TABS)$('t-'+t).hidden=t!==k;for(const b of $('nav').children)b.dataset.k===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('compose').hidden=k!=='chat';if(k==='chat')down();else $('main').scrollTop=0}
-$('ideas').append(...['Help me plan tomorrow','Add a to-do for me','Look up something in the news today','Help me write a message'].map(t=>{const b=el('button','',t);b.onclick=()=>ask(t);return b}));
+$('ideas').append(...['Help me plan tomorrow','Add a to-do for me','What is the weather in Jacksonville?','Help me write a message'].map(t=>{const b=el('button','',t);b.onclick=()=>ask(t);return b}));
 function turnEls(t){
   const out=[el('div','msg me',t.u)];
   if(t.a||t===S.pending&&!t.err){const a=el('div','msg ai',t.a||'Thinking...');if(t===S.pending)a.id='live';out.push(a)}
@@ -172,7 +173,7 @@ function draw(){
 function fillSet(){$('sName').value=S.set.name;$('sAbout').value=S.set.about;fillVoices();$('sRate').value=String(S.set.rate)}
 
 /* the agent */
-const WHY={signed_out:'Your sign-in ended. Reload and sign in again.',private:'This agent is private to the site admin.',no_key:'The AI is not connected yet. Follow the steps at the top of Chat.',bad_key:"The AI key isn't working. Check ANTHROPIC_API_KEY in Supabase.",no_credit:'Your AI credit has run out. Add more at platform.claude.com.',busy:'The AI is busy. Wait a moment and try again.',cancelled:'Stopped.'};
+const WHY={signed_out:'Your sign-in ended. Reload and sign in again.',private:'This agent is private to the site admin.',no_key:'The AI is not connected yet. Follow the steps at the top of Chat.',bad_key:"The AI key isn't working. Check GEMINI_API_KEY in Supabase.",daily_limit:"You've used today's free messages. They reset at 3 AM Eastern.",busy:'The AI is busy. Wait a moment and try again.',cancelled:'Stopped.'};
 async function invoke(body,signal){const {data,error}=await sb.functions.invoke('my-agent',{body,signal});if(!error)return data;if(signal?.aborted)throw{code:'cancelled'};throw (await error.context?.json?.().catch(()=>null))||{code:'network'}}
 async function check(){try{const r=await invoke({check:true});$('setup').hidden=r.ready;return r.ready}catch{return null}}
 async function ask(u,call=false){
